@@ -1,4 +1,4 @@
-import type { Answers, Quiz, QuizResult } from './types.ts'
+import type { Answers, PublicQuiz, Quiz, QuizResult } from './types.ts'
 
 /** Invariants entre champs, en complément de la validation JSON Schema. */
 export function assertQuizConsistency(quiz: Quiz): void {
@@ -21,7 +21,7 @@ export function assertQuizConsistency(quiz: Quiz): void {
   }
 }
 
-export function answeredCount(quiz: Quiz, answers: Answers): number {
+export function answeredCount(quiz: PublicQuiz, answers: Answers): number {
   return quiz.questions.filter(question =>
     Object.hasOwn(answers, question.id) &&
     question.options.some(option => option.id === answers[question.id]),
@@ -53,6 +53,7 @@ export function scoreQuiz(quiz: Quiz, answers: Answers): QuizResult {
       selectedOptionId: selected,
       correctOptionId: question.answer,
       isCorrect: selected === question.answer,
+      explanation: question.explanation,
     }
   })
   const score = results.filter(result => result.isCorrect).length

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { SingleChoiceQuestion } from '../../engine/types.ts'
+import type { PublicQuestion } from '../../engine/types.ts'
 
-defineProps<{ question: SingleChoiceQuestion; selected?: string }>()
+defineProps<{ question: PublicQuestion; selected?: string; disabled?: boolean }>()
 const emit = defineEmits<{ select: [optionId: string] }>()
 </script>
 
 <template>
-  <fieldset class="question-options">
+  <fieldset class="question-options" :disabled="disabled">
     <legend tabindex="-1">{{ question.prompt }}</legend>
     <p class="question-instruction">Choisis une seule réponse.</p>
     <label

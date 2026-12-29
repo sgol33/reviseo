@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
-import type { Quiz, QuizResult } from '../engine/types.ts'
-import { answeredCount, scoreQuiz } from '../engine/quiz.ts'
+import type { Answers, PublicQuiz } from '../engine/types.ts'
+import { answeredCount } from '../engine/quiz.ts'
 import SingleChoice from '../components/questions/SingleChoice.vue'
 import QuizProgress from '../components/QuizProgress.vue'
 
-const props = defineProps<{ quiz: Quiz }>()
-const emit = defineEmits<{ finish: [result: QuizResult]; quit: [] }>()
+const props = defineProps<{ quiz: PublicQuiz; submitting: boolean; submitError: string }>()
+const emit = defineEmits<{ finish: [answers: Answers]; quit: [] }>()
 
 const index = ref(0)
+const submissionAttempted = ref(false)
 const answers = ref<Record<string, string>>({})
 const questionCard = ref<HTMLElement | null>(null)
 const question = computed(() => props.quiz.questions[index.value]!)
@@ -29,9 +30,12 @@ async function goTo(next: number) {
 }
 
 function next() {
-  if (!selected.value) return
+  if (!selected.value || props.submitting) return
   if (isLast.value) {
-    if (count.value === props.quiz.questions.length) emit('finish', scoreQuiz(props.quiz, answers.value))
+    if (count.value === props.quiz.questions.length) {
+      submissionAttempted.value = true
+      emit('finish', { ...answers.value })
+    }
   } else {
     void goTo(index.value + 1)
   }
@@ -46,19 +50,20 @@ function quit() {
 
 <template>
   <section class="quiz-screen">
-    <button class="text-button" type="button" @click="quit">← Quitter le quiz</button>
+    <button class="text-button" type="button" :disabled="submitting" @click="quit">← Quitter le quiz</button>
     <div class="quiz-heading">
       <p class="muted">{{ quiz.educationLevel }} · {{ quiz.subject }} · Niveau {{ quiz.difficulty }}</p>
       <h1 tabindex="-1">{{ quiz.title }}</h1>
     </div>
     <QuizProgress :current="index + 1" :total="quiz.questions.length" :answered="count" />
     <div ref="questionCard" class="question-card">
-      <SingleChoice :key="question.id" :question="question" :selected="selected" @select="select" />
+      <SingleChoice :key="question.id" :question="question" :selected="selected" :disabled="submissionAttempted" @select="select" />
     </div>
+    <p v-if="submitError" class="inline-error submission-error" role="alert">{{ submitError }}</p>
     <div class="quiz-navigation">
-      <button class="secondary-button" type="button" :disabled="index === 0" @click="goTo(index - 1)">Précédente</button>
-      <button class="primary-button" type="button" :disabled="!selected || (isLast && count < quiz.questions.length)" @click="next">
-        {{ isLast ? 'Voir ma correction' : 'Suivante' }} <span aria-hidden="true">→</span>
+      <button class="secondary-button" type="button" :disabled="index === 0 || submissionAttempted" @click="goTo(index - 1)">Précédente</button>
+      <button class="primary-button" type="button" :disabled="submitting || !selected || (isLast && count < quiz.questions.length)" @click="next">
+        {{ submitting ? 'Enregistrement…' : (submissionAttempted ? 'Réessayer' : (isLast ? 'Voir ma correction' : 'Suivante')) }} <span aria-hidden="true">→</span>
       </button>
     </div>
   </section>

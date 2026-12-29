@@ -16,3 +16,7 @@ Supabase fournira Auth, PostgreSQL, Storage et des fonctions sécurisées. Les t
 Les tables de contenu distingueront les quiz, leurs versions, les questions et les corrigés protégés. Les tentatives pointeront vers une version immuable. Les élèves ne liront pas les corrigés à l'avance ; les fonctions côté base corrigeront les tentatives et limiteront l'accès aux résultats.
 
 Le code client actuel est un **prototype d'entraînement public** et sa méthode de correction locale ne sera pas utilisée pour protéger ou noter des évaluations réelles. Le cache PWA ne devra pas conserver les données personnelles ou les quiz privés dans la première version connectée.
+
+## Étape 3 – mode connecté
+
+Le contrat `PublicQuiz` ne contient ni réponse correcte ni explication. Les écrans passent par `QuizRepository`, avec un adaptateur local public et un adaptateur Supabase. Le catalogue ne charge que les métadonnées ; les questions sont obtenues à la demande. Les tentatives sont calculées et enregistrées transactionnellement via PostgreSQL, et les corrections sont renvoyées dans `QuizResult`. L'historique est lu avec les politiques RLS. Voir [sécurité](security.md).

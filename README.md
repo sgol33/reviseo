@@ -1,6 +1,6 @@
 # Réviséo — Révisions scolaires
 
-Version de démonstration 0.2 (étape 2). Application Vue 3 / TypeScript, PWA préparée pour GitHub Pages, future connexion Supabase.
+Version 0.3 (étape 3). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
 
 ## Démarrer
 
@@ -30,13 +30,15 @@ Pour un aperçu local sans démarrer de serveur, exécuter `npm run preview:file
 - Correction détaillée, note et nouvelle tentative.
 - Deux quiz publics de démonstration pour la seconde : SES et physique-chimie.
 
-Les résultats sont temporaires. Pas de compte ni de base de données. Le manifeste et le service worker sont prêts pour une installation PWA depuis HTTPS ou localhost ; le déploiement GitHub Pages doit être activé sur le dépôt. Les réponses correctes des exemples sont visibles dans le code de démonstration ; ce fonctionnement ne doit pas servir pour des quiz privés ou évaluations.
+En mode démo sans configuration, les résultats sont temporaires et les deux exemples sont publics. En mode connecté, chaque compte possède son espace, son catalogue de quiz publiés et ses résultats enregistrés. La correction est effectuée dans PostgreSQL. Voir [la mise en place Supabase](docs/supabase.md) et [la sécurité](docs/security.md).
 
 ## Structure
 
 - `src/engine/` : types, validation et règles de notation sans Vue.
 - `src/views/` et `src/components/` : interface.
-- `src/services/catalog.ts` : adaptateur de catalogue, à remplacer par Supabase.
+- `src/services/` : adaptateurs démo/Supabase et authentification.
+- `supabase/migrations/` : tables, sécurité RLS, fonctions et exemples publics.
+- `supabase/tests/` : vérifications d’intégration de sécurité.
 - `content/schema/` : contrat JSON.
 - `content/examples/` : exemples publics fictifs uniquement.
 - `tests/unit/` : tests de notation et de cohérence.

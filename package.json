@@ -1,6 +1,6 @@
 {
   "name": "reviseo",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,6 +15,7 @@
     "test:pwa": "node --test tests/pwa/*.test.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "ajv": "^8.17.1",
     "vue": "^3.5.0"
   },

@@ -1,0 +1,21 @@
+# Supabase – étape 3
+
+1. Créer un projet **Free**, idéalement dans une région Union européenne. Choisir et conserver un mot de passe de base de données fort ; ne le transmettre à personne.
+2. Dans Authentication → configuration des fournisseurs, désactiver les nouvelles inscriptions (email/mot de passe activé). Ne pas activer les inscriptions sociales ou l'authentification anonyme. Dans URL Configuration, définir l'adresse HTTPS officielle de l'application (GitHub Pages) comme Site URL.
+3. Dans SQL Editor, exécuter `supabase/migrations/202612290001_initial.sql` puis `202612290002_demo.sql`, une seule fois chacun et dans cet ordre. Ensuite exécuter `supabase/tests/security.sql`.
+4. Dans Authentication → Users, créer manuellement deux comptes email/mot de passe et les confirmer ; ne jamais inscrire les mots de passe dans le dépôt. Le trigger associe un profil élève à chaque compte.
+5. Pour désigner le premier administrateur, utiliser son UUID dans SQL Editor :
+
+```sql
+update public.profiles
+set role='admin', display_name='Administrateur'
+where user_id='UUID_DU_COMPTE_ADMIN';
+```
+
+Personnaliser aussi le nom affiché de l'élève si souhaité. Ne jamais donner un rôle à partir des métadonnées d'authentification.
+
+6. Dans Settings → API Keys, copier seulement l'URL du projet et la clé **Publishable**, commençant par `sb_publishable_`. Ne jamais copier la clé secrète, service_role ou le mot de passe de la base dans une variable `VITE_`.
+7. Remplir `.env.local` (non suivi par Git) à partir de `.env.example` pour les essais locaux. Configurer sur GitHub : Settings → Secrets and variables → Actions → Variables, deux variables de dépôt `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY`. Elles sont volontairement publiques du point de vue du navigateur, les accès réels sont imposés par la RLS.
+8. Exécuter `npm test && npm run build && npm run test:pwa`. Pousser les modifications et vérifier le workflow GitHub Pages et la connexion de chacun des deux comptes.
+
+Les vrais contenus pourront être importés depuis l'espace administrateur à l'étape 4. En cas d'absence de configuration Supabase, le build reste en mode démo explicite ; il n'accède à aucune donnée privée. Configurer l'envoi d'emails personnalisé avant une ouverture à des inscriptions ou réinitialisations autonomes ; ce prototype utilise uniquement la connexion de comptes créés manuellement.

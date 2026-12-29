@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Quiz, QuizResult } from '../engine/types.ts'
+import type { PublicQuiz, QuizResult } from '../engine/types.ts'
 
-const props = defineProps<{ quiz: Quiz; result: QuizResult }>()
+const props = defineProps<{ quiz: PublicQuiz; result: QuizResult }>()
 const emit = defineEmits<{ retry: []; home: [] }>()
 
 const corrections = computed(() => props.quiz.questions.map(question => {
@@ -41,7 +41,7 @@ const corrections = computed(() => props.quiz.questions.map(question => {
         <h3>{{ position + 1 }}. {{ item.question.prompt }}</h3>
         <p><strong>Ta réponse :</strong> {{ item.selected }}</p>
         <p v-if="!item.assessment.isCorrect"><strong>Réponse correcte :</strong> {{ item.correct }}</p>
-        <p class="explanation">{{ item.question.explanation }}</p>
+        <p class="explanation">{{ item.assessment.explanation }}</p>
       </article>
     </section>
   </section>

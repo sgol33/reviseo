@@ -28,6 +28,9 @@ jobs:
       - name: Tester le moteur et le format des quiz
         run: npm test
       - name: Compiler l'application
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
         run: npm run build
       - name: Vérifier les fichiers PWA et la stratégie de cache
         run: npm run test:pwa

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Quiz } from '../engine/types.ts'
+import type { QuizSummary } from '../engine/types.ts'
 
-const props = defineProps<{ quizzes: Quiz[] }>()
-const emit = defineEmits<{ start: [quiz: Quiz] }>()
+const props = defineProps<{ quizzes: QuizSummary[]; busy?: boolean }>()
+const emit = defineEmits<{ start: [quiz: QuizSummary] }>()
 
 const groups = computed(() => {
-  const levels = new Map<string, Map<string, Quiz[]>>()
+  const levels = new Map<string, Map<string, QuizSummary[]>>()
   for (const quiz of props.quizzes) {
     if (!levels.has(quiz.educationLevel)) levels.set(quiz.educationLevel, new Map())
     const subjects = levels.get(quiz.educationLevel)!
@@ -39,8 +39,8 @@ const groups = computed(() => {
           <h4>{{ quiz.title }}</h4>
           <p v-if="quiz.description">{{ quiz.description }}</p>
           <div class="quiz-card-footer">
-            <span>{{ quiz.questions.length }} questions</span>
-            <button type="button" class="primary-button" @click="emit('start', quiz)">Commencer <span aria-hidden="true">→</span></button>
+            <span>{{ quiz.questionCount }} questions</span>
+            <button type="button" class="primary-button" :disabled="busy" @click="emit('start', quiz)">Commencer <span aria-hidden="true">→</span></button>
           </div>
         </article>
       </div>
