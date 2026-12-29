@@ -20,3 +20,7 @@ Le code client actuel est un **prototype d'entraînement public** et sa méthode
 ## Étape 3 – mode connecté
 
 Le contrat `PublicQuiz` ne contient ni réponse correcte ni explication. Les écrans passent par `QuizRepository`, avec un adaptateur local public et un adaptateur Supabase. Le catalogue ne charge que les métadonnées ; les questions sont obtenues à la demande. Les tentatives sont calculées et enregistrées transactionnellement via PostgreSQL, et les corrections sont renvoyées dans `QuizResult`. L'historique est lu avec les politiques RLS. Voir [sécurité](security.md).
+
+## Étape 4 – import administrateur
+
+`AdminImportView` utilise le même schéma JSON que les exemples. `parseQuizImport` vérifie le texte fourni et les invariants. `publishQuiz` appelle la RPC `import_quiz` ; son implémentation privée vérifie le rôle administrateur, valide le contrat JSON et publie le quiz de manière atomique. Un identifiant stable et des numéros de version consécutifs empêchent tout écrasement des anciens résultats. Les contenus importés n'entrent jamais dans le moteur ni dans la compilation publique.

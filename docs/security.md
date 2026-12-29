@@ -1,4 +1,4 @@
-# Sécurité – Réviséo v0.3
+# Sécurité – Réviséo v0.4
 
 ## Périmètre
 
@@ -11,14 +11,20 @@ L'application est destinée à la révision formative : une fois un quiz corrig�
 - Inscription publique désactivée dans Supabase ; comptes créés manuellement à cette étape.
 - Le trigger crée un rôle `student` quel que soit le contenu des métadonnées de compte. Le premier administrateur est désigné seulement dans le SQL Editor par le propriétaire du projet.
 - RLS sur toutes les tables. Les rôles `anon` et `authenticated` ne disposent d'aucune permission d'écriture directe sur les tables de l'application.
-- Un élève lit son profil et ses propres tentatives, les quiz publiés sans corrigés. Un administrateur peut lire les résultats des comptes ; l'espace graphique d'administration viendra à l'étape 4. Le rôle enseignant est réservé pour la suite.
+- Un élève lit son profil et ses propres tentatives, les quiz publiés sans corrigés. Un administrateur peut lire les résultats des comptes ; l'espace de consultation globale des résultats sera ajouté ultérieurement. Le rôle enseignant est réservé pour la suite.
 - Le schéma `reviseo_private` ne doit pas être ajouté aux schémas exposés par la Data API. Les tables de corrigés n'accordent aucun SELECT aux utilisateurs.
 - `submit_quiz` est une fonction publique invoker qui délègue à une fonction privilégiée dans le schéma privé. Celle-ci utilise exclusivement `auth.uid()`, vérifie l'existence du profil, le quiz publié, son numéro de version et la validité de toutes les réponses. Elle calcule le score, enregistre la tentative et renvoie la correction. Un identifiant de tentative rend les nouvelles tentatives réseau idempotentes.
 - Le navigateur ne reçoit aucune clé secrète. Les seuls paramètres de build sont l'URL HTTPS du projet et une clé `sb_publishable_`. La compilation rejette les configurations partielles ou une clé d'un autre type.
 - Les données d'un compte sont effacées de l'état de l'application à la déconnexion/changement de compte. L'authentification conserve sa session via le stockage prévu par Supabase ; le service worker ne précache que les fichiers statiques publics, jamais les résultats ni les appels API.
 
+## Import administrateur
+
+- La fonction `import_quiz` n'autorise l'écriture qu'à un profil `admin` vérifié côté serveur. Les refus d'accès ne dépendent pas de la visibilité du bouton. Toutes les valeurs importées sont validées indépendamment côté PostgreSQL (structure, types, tailles, unicités et références).
+- L'import est transactionnel, sérialisé par verrou et ne remplace jamais une version existante. Les nouveaux libellés de taxonomie sont créés si nécessaire, les questions et corrigés sont stockés séparément. La publication intervient en dernier. Les élèves ne reçoivent pas les corrigés avant la soumission.
+- Aucun fichier importé, corrigé privé ni brouillon n'est écrit dans le stockage local, envoyé à GitHub ou précaché. La prévisualisation est effacée en quittant l'écran.
+
 ## Vérification
 
-Exécuter les migrations dans l'ordre, puis `supabase/tests/security.sql` dans le SQL Editor du projet de développement. Le script teste trois identités fictives, dont deux élèves distincts, et crée une tentative ; tout est annulé par ROLLBACK. Ne pas modifier le SQL de sécurité après lancement sans une nouvelle migration et une révision des tests.
+Exécuter les migrations dans l'ordre, puis `supabase/tests/security.sql` dans le SQL Editor du projet de développement. Le script teste trois identités fictives, dont deux élèves distincts, et crée une tentative ; tout est annulé par ROLLBACK. Après la migration v0.4, exécuter aussi `supabase/tests/import.sql` (refus des imports anonymes, élèves et enseignants ; import valide, version suivante, conservation des résultats, validations syntaxiques et sémantiques). Ne pas modifier le SQL de sécurité après lancement sans une nouvelle migration et une révision des tests.
 
 Avant extension aux enseignants ou à des groupes universitaires, revoir les périmètres, la politique de conservation et les exigences de protection des données de l'établissement.

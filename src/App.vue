@@ -5,14 +5,16 @@ import QuizView from './views/QuizView.vue'
 import ResultsView from './views/ResultsView.vue'
 import LoginView from './views/LoginView.vue'
 import HistoryView from './views/HistoryView.vue'
+import AdminImportView from './views/AdminImportView.vue'
+import { publishQuiz } from './services/admin.ts'
 import PwaInstall from './components/PwaInstall.vue'
 import { createDemoRepository } from './services/demo.ts'
 import { createCloudRepository } from './services/cloud.ts'
 import { supabase, getProfile } from './services/supabase.ts'
 import type { QuizRepository } from './services/repository.ts'
-import type { Answers, AttemptSummary, Profile, PublicQuiz, QuizResult, QuizSummary } from './engine/types.ts'
+import type { Answers, AttemptSummary, Profile, PublicQuiz, QuizResult, QuizSummary, Quiz } from './engine/types.ts'
 
-type Screen = 'catalog' | 'quiz' | 'results' | 'history'
+type Screen = 'catalog' | 'quiz' | 'results' | 'history' | 'admin'
 type Phase = 'demo' | 'checking' | 'signed_out' | 'signed_in' | 'profile_error'
 const connected = Boolean(supabase)
 const phase = ref<Phase>(connected ? 'checking' : 'demo')
@@ -35,6 +37,7 @@ const starting = ref(false)
 const submitting = ref(false)
 const loginBusy = ref(false)
 const historyLoading = ref(false)
+const adminBusy = ref(false)
 const catalogError = ref('')
 const actionError = ref('')
 const submitError = ref('')
@@ -68,7 +71,7 @@ function clearAccountData() {
   attempts.value = []
   screen.value = 'catalog'
   attemptId = ''
-  catalogLoading.value = starting.value = submitting.value = historyLoading.value = false
+  catalogLoading.value = starting.value = submitting.value = historyLoading.value = adminBusy.value = false
   catalogError.value = actionError.value = submitError.value = historyError.value = ''
 }
 
@@ -142,7 +145,7 @@ async function login(email: string, password: string) {
 }
 
 async function logout() {
-  if (!supabase || submitting.value) return
+  if (!supabase || submitting.value || adminBusy.value) return
   if (screen.value === 'quiz' && !window.confirm('Se déconnecter ? La tentative en cours sera perdue.')) return
   actionError.value = ''
   try {
@@ -218,10 +221,19 @@ async function loadHistory() {
 }
 
 async function showHistory() {
-  if (screen.value === 'quiz' || submitting.value || starting.value) return
+  if (screen.value === 'quiz' || submitting.value || starting.value || adminBusy.value) return
   actionError.value = ''
   await navigate('history')
   void loadHistory()
+}
+async function showAdmin() {
+  if (profile.value?.role !== 'admin' || starting.value || submitting.value || adminBusy.value || screen.value === 'quiz') return
+  actionError.value = ''
+  await navigate('admin')
+}
+async function importQuiz(quiz: Quiz) {
+  if (!supabase || profile.value?.role !== 'admin') throw new Error('Droits administrateur requis.')
+  return publishQuiz(supabase, quiz)
 }
 </script>
 
@@ -248,8 +260,9 @@ async function showHistory() {
         <div v-if="profile" class="account-bar">
           <div class="account-name"><strong>{{ profile.displayName }}</strong><span class="muted">{{ roleLabel }}</span></div>
           <div class="account-actions">
-            <button type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting" @click="showHistory">Mes résultats</button>
-            <button type="button" class="text-button account-button" :disabled="submitting" @click="logout">Déconnexion</button>
+            <button type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy" @click="showHistory">Mes résultats</button>
+            <button v-if="profile.role === 'admin'" type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy" @click="showAdmin">Importer un quiz</button>
+            <button type="button" class="text-button account-button" :disabled="submitting || adminBusy" @click="logout">Déconnexion</button>
           </div>
         </div>
         <p v-if="actionError" class="inline-error submission-error" role="alert">{{ actionError }}</p>
@@ -268,6 +281,8 @@ async function showHistory() {
           :submitting="submitting" :submit-error="submitError" @finish="finish" @quit="home" />
         <ResultsView v-else-if="screen === 'results' && selectedQuiz && result" :quiz="selectedQuiz" :result="result"
           @retry="retry" @home="home" />
+        <AdminImportView v-else-if="screen === 'admin' && profile?.role === 'admin'" :publish="importQuiz"
+          @home="home" @published="loadCatalog" @busy="adminBusy = $event" />
         <HistoryView v-else-if="screen === 'history'" :attempts="attempts" :loading="historyLoading" :error="historyError"
           @home="home" @refresh="loadHistory" />
       </template>

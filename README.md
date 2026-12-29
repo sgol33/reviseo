@@ -1,6 +1,6 @@
 # Réviséo — Révisions scolaires
 
-Version 0.3 (étape 3). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
+Version 0.4 (étape 4). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
 
 ## Démarrer
 
@@ -27,7 +27,8 @@ Pour un aperçu local sans démarrer de serveur, exécuter `npm run preview:file
 
 - Catalogue organisé par niveau et matière à partir de quiz JSON.
 - Questions à choix unique, navigation et modification des réponses avant validation.
-- Correction détaillée, note et nouvelle tentative.
+- Correction détaillée, note, historique et nouvelle tentative.
+- Import de quiz JSON par un administrateur : aperçu, validation serveur, publication et versionnement.
 - Deux quiz publics de démonstration pour la seconde : SES et physique-chimie.
 
 En mode démo sans configuration, les résultats sont temporaires et les deux exemples sont publics. En mode connecté, chaque compte possède son espace, son catalogue de quiz publiés et ses résultats enregistrés. La correction est effectuée dans PostgreSQL. Voir [la mise en place Supabase](docs/supabase.md) et [la sécurité](docs/security.md).

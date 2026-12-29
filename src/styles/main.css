@@ -151,3 +151,19 @@ progress::-moz-progress-bar { background: var(--brand); border-radius: 10px; }
   .account-bar { padding: 11px 12px; }
   .account-bar .account-button { padding-inline: 8px; }
 }
+
+/* Import administrateur */
+.admin-screen { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+.admin-screen .page-intro { margin-bottom: 4px; }
+.admin-card, .success-state { display: grid; gap: 12px; background: #fff; padding: 20px; border: 1px solid var(--line); border-radius: 14px; min-width: 0; overflow-wrap: anywhere; }
+.admin-card label { font-weight: 650; }
+.admin-card textarea { width: 100%; min-width: 0; padding: 12px; border-radius: 9px; border: 1px solid #c5d4cb; font: 14px/1.5 ui-monospace, monospace; color: var(--ink); resize: vertical; }
+.admin-card textarea:focus-visible { outline: 3px solid #a47721; outline-offset: 3px; }
+.admin-card input[type=file] { max-width: 100%; }
+.admin-preview h2 { margin: 4px 0 14px; }
+.admin-preview details { display: block; overflow-wrap: anywhere; }
+.admin-preview summary { cursor: pointer; font-weight: 650; line-height: 1.5; }
+.admin-preview details .muted { margin-top: 8px; }
+.preview-options { padding-left: 1.4rem; line-height: 1.6; }
+.success-state { background: #edf5ec; border-color: #aac6ad; color: var(--ink); }
+@media (max-width: 520px) { .admin-card { padding: 15px; } .admin-card textarea { font-size: 16px; } }

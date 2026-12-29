@@ -29,7 +29,7 @@ export interface QuizMetadata {
 }
 export interface QuizSummary extends QuizMetadata { questionCount: number }
 export interface PublicQuiz extends QuizMetadata { questions: PublicQuestion[] }
-/** Un quiz complet avec ses corrigés n'existe dans le navigateur qu'en démo. */
+/** Un quiz complet avec ses corrigés n'existe dans le navigateur qu'en démo ou dans l'import administrateur. */
 export interface Quiz extends QuizMetadata { questions: Question[] }
 
 export type Answers = Readonly<Record<string, string>>
