@@ -167,3 +167,10 @@ progress::-moz-progress-bar { background: var(--brand); border-radius: 10px; }
 .preview-options { padding-left: 1.4rem; line-height: 1.6; }
 .success-state { background: #edf5ec; border-color: #aac6ad; color: var(--ink); }
 @media (max-width: 520px) { .admin-card { padding: 15px; } .admin-card textarea { font-size: 16px; } }
+
+/* Réponses numériques */
+.numeric-label { display: block; font-size: .92rem; font-weight: 650; margin-bottom: 8px; }
+.numeric-input-row { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.numeric-input-row input { min-width: 0; width: min(100%, 300px); border: 1px solid #c5d4cb; border-radius: 10px; min-height: 50px; padding: 10px 12px; font-size: 1.15rem; color: var(--ink); background: #fff; }
+.numeric-input-row input[aria-invalid=true] { border-color: #a13e31; }
+.numeric-unit { color: var(--muted); font-weight: 650; overflow-wrap: anywhere; }

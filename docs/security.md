@@ -1,8 +1,8 @@
-# Sécurité – Réviséo v0.4
+# Sécurité – Réviséo v0.5
 
 ## Périmètre
 
-Le mode démo local conserve deux quiz **publiques**. Le mode connecté exige une session Supabase, utilise les quiz publiés en base et enregistre chaque tentative côté serveur. Les exemples publiés dans GitHub ne sont pas un moyen de protéger des évaluations. Tous les futurs contenus privés devront être importés directement dans Supabase, jamais dans le dépôt ou le build.
+Le mode démo local conserve deux quiz **publics**. Le mode connecté exige une session Supabase, utilise les quiz publiés en base et enregistre chaque tentative côté serveur. Les exemples publiés dans GitHub ne sont pas un moyen de protéger des évaluations. Tous les futurs contenus privés devront être importés directement dans Supabase, jamais dans le dépôt ou le build.
 
 L'application est destinée à la révision formative : une fois un quiz corrigé, l'élève peut connaître ses réponses et les utiliser pour réviser. Ce n'est pas une plateforme d'examen surveillé.
 
@@ -20,11 +20,11 @@ L'application est destinée à la révision formative : une fois un quiz corrig�
 ## Import administrateur
 
 - La fonction `import_quiz` n'autorise l'écriture qu'à un profil `admin` vérifié côté serveur. Les refus d'accès ne dépendent pas de la visibilité du bouton. Toutes les valeurs importées sont validées indépendamment côté PostgreSQL (structure, types, tailles, unicités et références).
-- L'import est transactionnel, sérialisé par verrou et ne remplace jamais une version existante. Les nouveaux libellés de taxonomie sont créés si nécessaire, les questions et corrigés sont stockés séparément. La publication intervient en dernier. Les élèves ne reçoivent pas les corrigés avant la soumission.
+- L'import est transactionnel, sérialisé par verrou et ne remplace jamais une version existante. Les nouveaux libellés de taxonomie sont créés si nécessaire, les questions et corrigés sont stockés séparément. La publication intervient en dernier. Les élèves ne reçoivent pas les corrigés ni les tolérances numériques avant la soumission. Les réponses et corrigés sont stockés en JSONB typé ; le serveur contrôle les choix multiples, les booléens et les saisies numériques indépendamment du navigateur. Les interfaces v1 restent compatibles et les lecteurs v2 exigent une session authentifiée.
 - Aucun fichier importé, corrigé privé ni brouillon n'est écrit dans le stockage local, envoyé à GitHub ou précaché. La prévisualisation est effacée en quittant l'écran.
 
 ## Vérification
 
-Exécuter les migrations dans l'ordre, puis `supabase/tests/security.sql` dans le SQL Editor du projet de développement. Le script teste trois identités fictives, dont deux élèves distincts, et crée une tentative ; tout est annulé par ROLLBACK. Après la migration v0.4, exécuter aussi `supabase/tests/import.sql` (refus des imports anonymes, élèves et enseignants ; import valide, version suivante, conservation des résultats, validations syntaxiques et sémantiques). Ne pas modifier le SQL de sécurité après lancement sans une nouvelle migration et une révision des tests.
+Exécuter les migrations dans l'ordre, puis `supabase/tests/security.sql` dans le SQL Editor du projet de développement. Le script teste trois identités fictives, dont deux élèves distincts, et crée une tentative ; tout est annulé par ROLLBACK. Après la migration v0.4, exécuter aussi `supabase/tests/import.sql` (refus des imports anonymes, élèves et enseignants ; import valide, version suivante, conservation des résultats, validations syntaxiques et sémantiques). Après la migration v0.5, rejouer ces deux suites puis `supabase/tests/question_types.sql` (types mixtes, lecteurs v1/v2, isolation des corrigés, contrôles d’import et de réponse, tolérance décimale et idempotence). Tous les tests utilisent des données fictives annulées par ROLLBACK. Ne pas modifier le SQL de sécurité après lancement sans une nouvelle migration et une révision des tests.
 
 Avant extension aux enseignants ou à des groupes universitaires, revoir les périmètres, la politique de conservation et les exigences de protection des données de l'établissement.

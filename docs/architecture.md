@@ -24,3 +24,8 @@ Le contrat `PublicQuiz` ne contient ni réponse correcte ni explication. Les éc
 ## Étape 4 – import administrateur
 
 `AdminImportView` utilise le même schéma JSON que les exemples. `parseQuizImport` vérifie le texte fourni et les invariants. `publishQuiz` appelle la RPC `import_quiz` ; son implémentation privée vérifie le rôle administrateur, valide le contrat JSON et publie le quiz de manière atomique. Un identifiant stable et des numéros de version consécutifs empêchent tout écrasement des anciens résultats. Les contenus importés n'entrent jamais dans le moteur ni dans la compilation publique.
+
+
+## Étape 5a – types de questions
+
+Le format JSON v2 étend v1 sans en changer les quiz existants. `QuestionInput` sélectionne le contrôle adapté à chaque type ; la notation locale et les fonctions PostgreSQL appliquent les mêmes règles (choix multiples sans crédit partiel, booléens, comparaison numérique décimale à tolérance absolue). Les réponses et les corrigés utilisent un type JSONB ; les anciens lecteurs de catalogue/quiz restent disponibles pour le format v1. Les lecteurs v2 n'exposent ni solution, ni explication, ni tolérance avant correction. Aucun ajout de dépendance pour ces nouveaux types.

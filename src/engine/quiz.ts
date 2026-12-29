@@ -1,68 +1,71 @@
-import type { Answers, PublicQuiz, Quiz, QuizResult } from './types.ts'
+import type { Answer, Answers, CorrectAnswer, PublicQuestion, PublicQuiz, Question, Quiz, QuizResult } from './types.ts'
+import { numericMatches, validNumericInput, validNumericValue } from './numeric.ts'
 
-/** Invariants entre champs, en complément de la validation JSON Schema. */
-export function assertQuizConsistency(quiz: Quiz): void {
-  if (quiz.questions.length === 0) {
-    throw new Error('Un quiz doit contenir au moins une question.')
+export function validAnswer(question: PublicQuestion, answer: unknown): answer is Answer {
+  switch (question.type) {
+    case 'single_choice': return typeof answer === 'string' && question.options.some(o => o.id === answer)
+    case 'multiple_choice': return Array.isArray(answer) && answer.length > 0 && answer.length <= question.options.length &&
+      new Set(answer).size === answer.length && answer.every(id => typeof id === 'string' && question.options.some(o => o.id === id))
+    case 'true_false': return typeof answer === 'boolean'
+    case 'numeric': return validNumericInput(answer)
   }
+}
+
+/** Invariants entre champs, en complément du JSON Schema. */
+export function assertQuizConsistency(quiz: Quiz): void {
+  if (quiz.questions.length === 0) throw new Error('Un quiz doit contenir au moins une question.')
   const questionIds = new Set<string>()
-  for (const question of quiz.questions) {
-    if (questionIds.has(question.id)) {
-      throw new Error(`Question en double : ${question.id}.`)
-    }
-    questionIds.add(question.id)
-    const optionIds = new Set(question.options.map(option => option.id))
-    if (optionIds.size !== question.options.length) {
-      throw new Error(`Propositions en double : ${question.id}.`)
-    }
-    if (!optionIds.has(question.answer)) {
-      throw new Error(`Réponse correcte inconnue : ${question.id}.`)
-    }
+  for (const q of quiz.questions) {
+    const id = q.id
+    if (questionIds.has(q.id)) throw new Error(`Question en double : ${q.id}.`)
+    questionIds.add(q.id)
+    if (quiz.schemaVersion === 1 && q.type !== 'single_choice') throw new Error('Les nouveaux types nécessitent schemaVersion : 2.')
+    if (q.type === 'single_choice' || q.type === 'multiple_choice') {
+      if (new Set(q.options.map(o => o.id)).size !== q.options.length) throw new Error(`Propositions en double : ${q.id}.`)
+      if (!validAnswer(q,q.answer)) throw new Error(`Réponse correcte inconnue ou incohérente : ${id}.`)
+    } else if (q.type === 'numeric') {
+      if (!validNumericValue(q.answer) || !validNumericValue(q.tolerance ?? 0) || (q.tolerance ?? 0) < 0) {
+        throw new Error(`Valeur numérique ou tolérance invalide : ${q.id}.`)
+      }
+    } else if (!validAnswer(q,q.answer)) throw new Error(`Réponse correcte invalide : ${id}.`)
   }
 }
 
 export function answeredCount(quiz: PublicQuiz, answers: Answers): number {
-  return quiz.questions.filter(question =>
-    Object.hasOwn(answers, question.id) &&
-    question.options.some(option => option.id === answers[question.id]),
-  ).length
+  return quiz.questions.filter(q => Object.hasOwn(answers,q.id) && validAnswer(q,answers[q.id])).length
 }
 
-/**
- * Correction du prototype local uniquement : les exemples publics ont des
- * corrigés visibles dans leurs sources. En production, la même règle de
- * notation sera implémentée côté Supabase, jamais sur des réponses secrètes
- * téléchargées par l'élève.
- */
+function isCorrect(q: Question, selected: Answer): boolean {
+  switch (q.type) {
+    case 'multiple_choice': return Array.isArray(selected) && selected.length === q.answer.length && selected.every(id => q.answer.includes(id))
+    case 'numeric': return typeof selected === 'string' && numericMatches(selected,q.answer,q.tolerance)
+    default: return selected === q.answer
+  }
+}
+
+/** Correction locale des exemples publics. En production, PostgreSQL est la référence. */
 export function scoreQuiz(quiz: Quiz, answers: Answers): QuizResult {
   assertQuizConsistency(quiz)
-  const questionIds = new Set(quiz.questions.map(question => question.id))
-  for (const questionId of Object.keys(answers)) {
-    if (!questionIds.has(questionId)) {
-      throw new Error(`Question inconnue : ${questionId}.`)
-    }
-  }
-  const results = quiz.questions.map(question => {
-    const selected = answers[question.id]
-    if (!Object.hasOwn(answers, question.id) ||
-        !question.options.some(option => option.id === selected)) {
-      throw new Error(`Réponse manquante ou invalide : ${question.id}.`)
-    }
+  const ids = new Set(quiz.questions.map(q=>q.id))
+  for (const id of Object.keys(answers)) if (!ids.has(id)) throw new Error(`Question inconnue : ${id}.`)
+  const results = quiz.questions.map(q => {
+    const selected = answers[q.id]
+    if (!Object.hasOwn(answers,q.id) || !validAnswer(q,selected)) throw new Error(`Réponse manquante ou invalide : ${q.id}.`)
     return {
-      questionId: question.id,
-      selectedOptionId: selected,
-      correctOptionId: question.answer,
-      isCorrect: selected === question.answer,
-      explanation: question.explanation,
+      questionId:q.id, selectedAnswer:selected, correctAnswer:q.answer, isCorrect:isCorrect(q,selected), explanation:q.explanation,
+      ...(q.type === 'single_choice' ? {selectedOptionId:selected as string,correctOptionId:q.answer} : {}),
+      ...(q.type === 'numeric' ? {tolerance:q.tolerance ?? 0} : {}),
     }
   })
-  const score = results.filter(result => result.isCorrect).length
-  return {
-    quizId: quiz.id,
-    quizVersion: quiz.version,
-    score,
-    total: results.length,
-    percentage: Math.round(score / results.length * 100),
-    answers: results,
+  const score = results.filter(r => r.isCorrect).length
+  return {quizId:quiz.id,quizVersion:quiz.version,score,total:results.length,percentage:Math.round(100*score/results.length),answers:results}
+}
+
+export function answerText(q: PublicQuestion, value: CorrectAnswer): string {
+  switch (q.type) {
+    case 'single_choice': return q.options.find(o => o.id === value)?.text ?? '—'
+    case 'multiple_choice': return Array.isArray(value) ? q.options.filter(o => value.includes(o.id)).map(o=>o.text).join(' ; ') : '—'
+    case 'true_false': return value === true ? 'Vrai' : value === false ? 'Faux' : '—'
+    case 'numeric': return `${String(value).replace('.',',')}${q.unit ? ' '+q.unit : ''}`
   }
 }

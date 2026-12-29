@@ -1,37 +1,109 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Réviséo – Quiz v1",
+  "title": "Réviséo – Quiz v1/v2",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "id", "version", "title", "educationLevel", "subject", "chapter", "difficulty", "questions"],
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "title",
+    "educationLevel",
+    "subject",
+    "chapter",
+    "difficulty",
+    "questions"
+  ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "id": { "$ref": "#/definitions/id" },
-    "version": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
-    "title": { "$ref": "#/definitions/nonEmptyText" },
-    "educationLevel": { "$ref": "#/definitions/nonEmptyText" },
-    "subject": { "$ref": "#/definitions/nonEmptyText" },
-    "chapter": { "$ref": "#/definitions/nonEmptyText" },
-    "difficulty": { "type": "integer", "minimum": 1, "maximum": 4 },
-    "description": { "$ref": "#/definitions/nonEmptyText" },
+    "schemaVersion": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "id": {
+      "$ref": "#/definitions/id"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "title": {
+      "$ref": "#/definitions/nonEmptyText"
+    },
+    "educationLevel": {
+      "$ref": "#/definitions/nonEmptyText"
+    },
+    "subject": {
+      "$ref": "#/definitions/nonEmptyText"
+    },
+    "chapter": {
+      "$ref": "#/definitions/nonEmptyText"
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "description": {
+      "$ref": "#/definitions/nonEmptyText"
+    },
     "questions": {
       "type": "array",
       "minItems": 1,
       "maxItems": 100,
-      "items": { "$ref": "#/definitions/singleChoice" }
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/definitions/singleChoice"
+          },
+          {
+            "$ref": "#/definitions/multipleChoice"
+          },
+          {
+            "$ref": "#/definitions/trueFalse"
+          },
+          {
+            "$ref": "#/definitions/numeric"
+          }
+        ]
+      }
     }
   },
   "definitions": {
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$" },
-    "nonEmptyText": { "type": "string", "minLength": 1, "maxLength": 4000, "pattern": "\\S" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+    },
+    "nonEmptyText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
     "singleChoice": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "type", "prompt", "options", "answer", "explanation", "skills"],
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "options",
+        "answer",
+        "explanation",
+        "skills"
+      ],
       "properties": {
-        "id": { "$ref": "#/definitions/id" },
-        "type": { "const": "single_choice" },
-        "prompt": { "$ref": "#/definitions/nonEmptyText" },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "type": {
+          "const": "single_choice"
+        },
+        "prompt": {
+          "$ref": "#/definitions/nonEmptyText"
+        },
         "options": {
           "type": "array",
           "minItems": 2,
@@ -39,23 +111,212 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "text"],
+            "required": [
+              "id",
+              "text"
+            ],
             "properties": {
-              "id": { "$ref": "#/definitions/id" },
-              "text": { "$ref": "#/definitions/nonEmptyText" }
+              "id": {
+                "$ref": "#/definitions/id"
+              },
+              "text": {
+                "$ref": "#/definitions/nonEmptyText"
+              }
             }
           }
         },
-        "answer": { "$ref": "#/definitions/id" },
-        "explanation": { "$ref": "#/definitions/nonEmptyText" },
+        "answer": {
+          "$ref": "#/definitions/id"
+        },
+        "explanation": {
+          "$ref": "#/definitions/nonEmptyText"
+        },
         "skills": {
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
           "maxItems": 20,
-          "items": { "$ref": "#/definitions/id" }
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        }
+      }
+    },
+    "multipleChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "options",
+        "answer",
+        "explanation",
+        "skills"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "type": {
+          "const": "multiple_choice"
+        },
+        "prompt": {
+          "$ref": "#/definitions/nonEmptyText"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/definitions/id"
+              },
+              "text": {
+                "$ref": "#/definitions/nonEmptyText"
+              }
+            }
+          }
+        },
+        "answer": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "explanation": {
+          "$ref": "#/definitions/nonEmptyText"
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        }
+      }
+    },
+    "trueFalse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "answer",
+        "explanation",
+        "skills"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "type": {
+          "const": "true_false"
+        },
+        "prompt": {
+          "$ref": "#/definitions/nonEmptyText"
+        },
+        "answer": {
+          "type": "boolean"
+        },
+        "explanation": {
+          "$ref": "#/definitions/nonEmptyText"
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        }
+      }
+    },
+    "numeric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "answer",
+        "explanation",
+        "skills"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "type": {
+          "const": "numeric"
+        },
+        "prompt": {
+          "$ref": "#/definitions/nonEmptyText"
+        },
+        "answer": {
+          "type": "number",
+          "minimum": -1e+100,
+          "maximum": 1e+100
+        },
+        "explanation": {
+          "$ref": "#/definitions/nonEmptyText"
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1e+100
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "\\S"
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/definitions/singleChoice"
+            },
+            "type": "array"
+          }
+        }
+      }
+    }
+  ]
 }

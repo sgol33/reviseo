@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { answerText } from '../engine/quiz.ts'
 import type { PublicQuiz, QuizResult } from '../engine/types.ts'
 
 const props = defineProps<{ quiz: PublicQuiz; result: QuizResult }>()
@@ -9,8 +10,8 @@ const corrections = computed(() => props.quiz.questions.map(question => {
   const assessment = props.result.answers.find(answer => answer.questionId === question.id)!
   return {
     question, assessment,
-    selected: question.options.find(option => option.id === assessment.selectedOptionId)?.text,
-    correct: question.options.find(option => option.id === assessment.correctOptionId)?.text,
+    selected: answerText(question, assessment.selectedAnswer),
+    correct: answerText(question, assessment.correctAnswer),
   }
 }))
 </script>
@@ -41,6 +42,7 @@ const corrections = computed(() => props.quiz.questions.map(question => {
         <h3>{{ position + 1 }}. {{ item.question.prompt }}</h3>
         <p><strong>Ta réponse :</strong> {{ item.selected }}</p>
         <p v-if="!item.assessment.isCorrect"><strong>Réponse correcte :</strong> {{ item.correct }}</p>
+        <p v-if="item.question.type === 'numeric' && item.assessment.tolerance" class="muted">Tolérance absolue : ±{{ item.assessment.tolerance }}{{ item.question.unit ? ' ' + item.question.unit : '' }}</p>
         <p class="explanation">{{ item.assessment.explanation }}</p>
       </article>
     </section>

@@ -13,12 +13,12 @@ function submissionError(message: string): Error {
 export function createCloudRepository(client: SupabaseClient): QuizRepository {
   return {
     async list() {
-      const { data, error } = await client.rpc('get_catalog')
+      const { data, error } = await client.rpc('get_catalog_v2')
       if (error || !Array.isArray(data)) throw new Error('Impossible de charger le catalogue. Réessaie.')
       return data as QuizSummary[]
     },
     async get(id, version) {
-      const { data, error } = await client.rpc('get_quiz', { p_quiz_id: id, p_version: version })
+      const { data, error } = await client.rpc('get_quiz_v2', { p_quiz_id: id, p_version: version })
       if (error || !data || data.id !== id || data.version !== version ||
           !Array.isArray(data.questions) || !data.questions.length) {
         throw new Error('Ce quiz est indisponible. Actualise le catalogue.')

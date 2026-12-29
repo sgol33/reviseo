@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef } from 'vue'
 import { MAX_IMPORT_BYTES, parseQuizImport } from '../engine/import.ts'
+import { answerText } from '../engine/quiz.ts'
 import type { Quiz } from '../engine/types.ts'
 import type { ImportResult } from '../services/admin.ts'
 
@@ -85,9 +86,11 @@ async function submit() {
         <h2>Aperçu des questions et corrigés</h2>
         <details v-for="(q, index) in preview.questions" :key="q.id" class="correction-card" :open="index === 0">
           <summary>{{ index + 1 }}. {{ q.prompt }}</summary>
-          <ul class="preview-options"><li v-for="option in q.options" :key="option.id" :class="{correct: option.id === q.answer}">
-            {{ option.text }}<strong v-if="option.id === q.answer"> — Bonne réponse</strong>
+          <ul v-if="q.type === 'single_choice' || q.type === 'multiple_choice'" class="preview-options"><li v-for="option in q.options" :key="option.id" :class="{correct: Array.isArray(q.answer) ? q.answer.includes(option.id) : option.id === q.answer}">
+            {{ option.text }}<strong v-if="Array.isArray(q.answer) ? q.answer.includes(option.id) : option.id === q.answer"> — Bonne réponse</strong>
           </li></ul>
+          <p v-else class="correct"><strong>Réponse correcte :</strong> {{ answerText(q,q.answer) }}</p>
+          <p v-if="q.type === 'numeric'" class="muted">Tolérance absolue : ±{{ q.tolerance ?? 0 }}</p>
           <p class="explanation">{{ q.explanation }}</p>
           <p class="muted">Compétences : {{ q.skills.join(', ') }}</p>
         </details>

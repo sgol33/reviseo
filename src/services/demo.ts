@@ -8,7 +8,14 @@ export function publicQuiz(quiz: Quiz): PublicQuiz {
   const { questions, ...metadata } = quiz
   return {
     ...metadata,
-    questions: questions.map(({ answer: _answer, explanation: _explanation, ...question }) => question),
+    questions: questions.map(question => {
+      if (question.type === 'numeric') {
+        const { answer: _answer, explanation: _explanation, tolerance: _tolerance, ...publicPart } = question
+        return publicPart
+      }
+      const { answer: _answer, explanation: _explanation, ...publicPart } = question
+      return publicPart
+    }),
   }
 }
 

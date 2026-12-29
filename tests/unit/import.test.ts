@@ -29,3 +29,8 @@ test('import refuse les quiz multiples et corrigé incohérent', () => {
   value.questions[0].answer = 'introuvable'
   assert.throws(() => parse(value),/Réponse correcte inconnue/)
 })
+
+test('les erreurs de validation du JSON sont formulées en français', () => {
+  assert.throws(() => parse({schemaVersion:1}), /champ obligatoire manquant : « id »/)
+  assert.throws(() => parse({...example,difficulty:5}), /doit être inférieur ou égal à 4/)
+})

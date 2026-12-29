@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "id": "test-questions-mixtes",
+  "version": 1,
+  "title": "Questions mixtes",
+  "educationLevel": "Seconde",
+  "subject": "Mathématiques",
+  "chapter": "Calcul numérique",
+  "difficulty": 1,
+  "questions": [
+    {"id":"q1","type":"single_choice","prompt":"2 + 3 = ?","options":[{"id":"a","text":"5"},{"id":"b","text":"6"}],"answer":"a","explanation":"2 + 3 = 5.","skills":["calcul"]},
+    {"id":"q2","type":"multiple_choice","prompt":"Quels nombres sont pairs ?","options":[{"id":"a","text":"2"},{"id":"b","text":"3"},{"id":"c","text":"4"}],"answer":["a","c"],"explanation":"2 et 4 sont des multiples de 2.","skills":["parite"]},
+    {"id":"q3","type":"true_false","prompt":"7 est un nombre pair.","answer":false,"explanation":"7 est impair.","skills":["parite"]},
+    {"id":"q4","type":"numeric","prompt":"Donner une approximation décimale de 0,2 à 0,1 près.","answer":0.2,"tolerance":0.1,"explanation":"Une différence inférieure ou égale à 0,1 est acceptée.","skills":["approximation"]},
+    {"id":"q5","type":"numeric","prompt":"Convertis 0,5 A en milliampères.","answer":500,"unit":"mA","explanation":"1 A = 1000 mA : 0,5 A = 500 mA.","skills":["conversion"]}
+  ]
+}

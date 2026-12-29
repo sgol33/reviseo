@@ -14,7 +14,7 @@ test('tous les quiz de démonstration respectent le schéma et les invariants', 
 })
 
 test('un format JSON inconnu est refusé', () => {
-  assert.throws(() => validateQuiz({ ...example, schemaVersion: 2 }), /Format de quiz non valide/)
+  assert.throws(() => validateQuiz({ ...example, schemaVersion: 3 }), /Format de quiz non valide/)
 })
 
 test('une difficulté hors limites est refusée', () => {
@@ -23,7 +23,7 @@ test('une difficulté hors limites est refusée', () => {
 
 test('un type de question non implémenté est refusé', () => {
   const value = structuredClone(example)
-  value.questions[0].type = 'numeric'
+  value.questions[0].type = 'essay'
   assert.throws(() => validateQuiz(value), /Format de quiz non valide/)
 })
 

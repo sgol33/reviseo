@@ -1,13 +1,13 @@
 # Format JSON des quiz
 
-## Version 1 (import administrateur)
+## Versions 1 et 2 (import administrateur)
 
 Le contrat est formalisé par `content/schema/quiz.schema.json` (JSON Schema Draft 7).
 Le catalogue local charge automatiquement les fichiers JSON de `content/examples/` puis les valide avec Ajv et les règles de cohérence du moteur.
 
 | Champ | Signification |
 | --- | --- |
-| schemaVersion | Version du format d'échange : 1 |
+| schemaVersion | Version du format d'échange : 1 (choix unique) ou 2 (tous types) |
 | id | Identifiant stable du quiz, unique dans le catalogue |
 | version | Version du contenu ; commencer à 1 |
 | title | Titre affiché |
@@ -18,7 +18,7 @@ Le catalogue local charge automatiquement les fichiers JSON de `content/examples
 | description | Description facultative |
 | questions | Tableau de 1 à 100 questions |
 
-Question à choix unique (seul type pris en charge pour le moment) :
+### Choix unique (`single_choice`, v1 et v2)
 
 ```json
 {
@@ -36,9 +36,66 @@ Question à choix unique (seul type pris en charge pour le moment) :
 }
 ```
 
+### Choix multiples (`multiple_choice`, v2)
+
+```json
+{
+  "id": "q2",
+  "type": "multiple_choice",
+  "prompt": "Quels nombres sont pairs ?",
+  "options": [
+    { "id": "a", "text": "2" },
+    { "id": "b", "text": "3" },
+    { "id": "c", "text": "4" }
+  ],
+  "answer": ["a", "c"],
+  "explanation": "2 et 4 sont des multiples de 2.",
+  "skills": ["parite"]
+}
+```
+
+La réponse est un tableau non vide d'identifiants distincts des bonnes propositions. L'ordre est indifférent ; il faut sélectionner toutes les bonnes propositions et aucune mauvaise. Pas de crédit partiel.
+
+### Vrai/faux (`true_false`, v2)
+
+```json
+{
+  "id": "q3",
+  "type": "true_false",
+  "prompt": "Tout nombre premier est impair.",
+  "answer": false,
+  "explanation": "2 est un nombre premier pair.",
+  "skills": ["nombres-premiers"]
+}
+```
+
+La réponse est un booléen JSON (`true` ou `false`, sans guillemets). Ne pas ajouter de champ `options` : les deux choix sont générés automatiquement.
+
+### Réponse numérique (`numeric`, v2)
+
+```json
+{
+  "id": "q4",
+  "type": "numeric",
+  "prompt": "Calculer la résistance pour U = 12 V et I = 0,7 A.",
+  "answer": 17.14,
+  "tolerance": 0.01,
+  "unit": "Ω",
+  "explanation": "R = U / I = 12 / 0,7 ≈ 17,14 Ω.",
+  "skills": ["loi-ohm"]
+}
+```
+
+- `answer` et `tolerance` sont des nombres JSON, avec un point décimal, sans guillemets. La tolérance est **absolue**, positive ou nulle ; elle vaut 0 si elle est omise. La réponse est correcte si l'écart absolu à la valeur attendue est inférieur ou égal à cette tolérance (dans l'exemple : de 17,13 à 17,15 inclus).
+- L'élève peut saisir un nombre décimal avec une virgule ou un point, éventuellement signé ou en notation scientifique (`1.5e-3`). La saisie est limitée à 64 caractères. Les valeurs sont 0 ou de valeur absolue comprise entre 10⁻¹⁰⁰ et 10¹⁰⁰. Les fractions, expressions et unités saisies dans le champ numérique ne sont pas analysées.
+- `unit` est une chaîne facultative de 1 à 40 caractères, affichée à côté du champ. Elle n'est pas à saisir et aucune conversion automatique n'est effectuée. Ne pas ajouter de champ `options`.
+- Les comparaisons utilisent l'arithmétique décimale, sans erreur d'arrondi binaire aux bornes de la tolérance. Dans le fichier d'import, utiliser des constantes numériques de précision usuelle (le fichier est parsé par JavaScript).
+
+### Règles communes
+
 - Les identifiants de question sont uniques dans un quiz.
 - Les identifiants de proposition sont uniques dans une question.
-- `answer` contient l'identifiant de la bonne proposition, jamais sa position.
+- Pour les questions à choix, `answer` contient le ou les identifiants des bonnes propositions, jamais leur position.
 - Les identifiants suivent le format en minuscules décrit dans le schéma.
 - Les corrections et les énoncés sont du texte, pas du HTML.
 - Le quiz vaut un point par question, sans pénalité. Il doit être complet avant correction.
@@ -53,6 +110,6 @@ Question à choix unique (seul type pris en charge pour le moment) :
 
 Les libellés de niveau, matière et chapitre sont libres ; leur casse et leurs espaces périphériques sont ignorés pour la correspondance avec les libellés existants. Un nouveau libellé crée une entrée dans la taxonomie. Utiliser les mêmes libellés (accents inclus) pour regrouper les quiz. Pour une nouvelle matière ou un nouveau chapitre, ne modifier ni le code ni la base manuellement. Un même identifiant de quiz ne peut pas être déplacé de chapitre par import.
 
-Chaque champ de texte est limité à 4 000 caractères, chaque question à 2–8 choix et à 1–20 compétences distinctes. Les identifiants utilisent 1–80 caractères minuscules sans espaces (lettres ASCII, chiffres, tirets et underscores). Aucun champ supplémentaire n’est accepté. La taille du JSON transmis (sous la représentation de PostgreSQL) doit aussi rester sous 1 Mio.
+Chaque champ de texte est limité à 4 000 caractères, chaque question à choix à 2–8 propositions ; chaque question comporte 1–20 compétences distinctes. Les identifiants utilisent 1–80 caractères minuscules sans espaces (lettres ASCII, chiffres, tirets et underscores). Aucun champ supplémentaire n’est accepté. La taille du JSON transmis (sous la représentation de PostgreSQL) doit aussi rester sous 1 Mio.
 
-Seuls les exemples publics sont inclus dans le code source. Les quiz privés doivent rester hors du dépôt et être importés directement depuis l’application. Les QCM multiples, vrai/faux, réponses numériques, LaTeX et illustrations sont des évolutions prévues ; ils ne sont pas encore acceptés par le schéma.
+Seuls les exemples publics sont inclus dans le code source. Les quiz privés doivent rester hors du dépôt et être importés directement depuis l’application. Les anciens quiz de version de format 1 restent valides sans modification. Utiliser `schemaVersion: 2` pour mélanger librement les quatre types de questions. Les clients antérieurs à Réviséo 0.5 ne voient que les quiz actifs de format 1 ; ils doivent être actualisés pour accéder aux quiz de format 2. Un exemple complet est disponible dans `tests/fixtures/mixed-quiz.json`. LaTeX et les illustrations ne sont pas encore pris en charge.

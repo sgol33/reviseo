@@ -39,7 +39,7 @@ declare
   res jsonb;
 begin
   for bad in select unnest(array[
-    j || '{"schemaVersion":2}', j || '{"version":0}', j || '{"difficulty":2.5}',
+    j || '{"schemaVersion":3}', j || '{"version":0}', j || '{"difficulty":2.5}',
     j || '{"unknown":"x"}', j || '{"questions":[]}', j || '{"questions":"abc"}',
     j || '{"title":"   "}', j || '{"id":"BAD ID"}',
     jsonb_set(j,'{questions,0,type}','"numeric"'),
