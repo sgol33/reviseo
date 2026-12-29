@@ -1,0 +1,27 @@
+{
+  "name": "reviseo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vue-tsc --noEmit && vite build && node scripts/build-sw.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/unit/*.test.ts",
+    "preview:file": "npm run build && node scripts/preview-file.mjs",
+    "test:pwa": "node --test tests/pwa/*.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.1.0"
+  }
+}

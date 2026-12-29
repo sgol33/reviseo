@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "id": "seconde-physique-electricite-01",
+  "version": 1,
+  "title": "Les lois de l’électricité",
+  "educationLevel": "Seconde",
+  "subject": "Physique-chimie",
+  "chapter": "Électricité",
+  "difficulty": 1,
+  "description": "Sens du courant, lois des nœuds et des mailles, loi d’Ohm.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "prompt": "Quel appareil mesure l’intensité du courant électrique ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un voltmètre"
+        },
+        {
+          "id": "b",
+          "text": "Un thermomètre"
+        },
+        {
+          "id": "c",
+          "text": "Un ampèremètre"
+        },
+        {
+          "id": "d",
+          "text": "Un chronomètre"
+        }
+      ],
+      "answer": "c",
+      "explanation": "L’ampèremètre mesure l’intensité électrique. Il se branche en série dans la branche étudiée.",
+      "skills": [
+        "mesures"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "single_choice",
+      "prompt": "Quelle est l’unité de la tension électrique ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le volt (V)"
+        },
+        {
+          "id": "b",
+          "text": "L’ampère (A)"
+        },
+        {
+          "id": "c",
+          "text": "L’ohm (Ω)"
+        },
+        {
+          "id": "d",
+          "text": "Le watt (W)"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La tension électrique se mesure en volts. L’intensité se mesure en ampères et la résistance en ohms.",
+      "skills": [
+        "unites"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "single_choice",
+      "prompt": "Le courant arrivant à un nœud vaut 0,5 A. Un courant de 0,2 A repart dans une branche. Quelle intensité repart dans l’autre branche ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0,7 A"
+        },
+        {
+          "id": "b",
+          "text": "0,3 A"
+        },
+        {
+          "id": "c",
+          "text": "0,5 A"
+        },
+        {
+          "id": "d",
+          "text": "0,2 A"
+        }
+      ],
+      "answer": "b",
+      "explanation": "D’après la loi des nœuds, la somme des intensités entrantes est égale à la somme des intensités sortantes. Donc 0,5 − 0,2 = 0,3 A.",
+      "skills": [
+        "loi-noeuds"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "single_choice",
+      "prompt": "Deux lampes sont branchées en série. L’intensité du courant dans la première vaut 0,15 A. Quelle est celle dans la seconde ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0,30 A"
+        },
+        {
+          "id": "b",
+          "text": "0,075 A"
+        },
+        {
+          "id": "c",
+          "text": "0 A"
+        },
+        {
+          "id": "d",
+          "text": "0,15 A"
+        }
+      ],
+      "answer": "d",
+      "explanation": "Dans une même branche sans dérivation, l’intensité est identique en tout point.",
+      "skills": [
+        "serie"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "single_choice",
+      "prompt": "Un conducteur ohmique a une résistance de 20 Ω. Il est traversé par un courant de 0,2 A. Quelle est la tension à ses bornes ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 V"
+        },
+        {
+          "id": "b",
+          "text": "100 V"
+        },
+        {
+          "id": "c",
+          "text": "20,2 V"
+        },
+        {
+          "id": "d",
+          "text": "0,01 V"
+        }
+      ],
+      "answer": "a",
+      "explanation": "La loi d’Ohm donne U = R × I. Ici, U = 20 × 0,2 = 4 V.",
+      "skills": [
+        "loi-ohm"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "single_choice",
+      "prompt": "Un conducteur ohmique a une tension de 6 V à ses bornes et est traversé par un courant de 0,3 A. Quelle est sa résistance ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1,8 Ω"
+        },
+        {
+          "id": "b",
+          "text": "2 Ω"
+        },
+        {
+          "id": "c",
+          "text": "20 Ω"
+        },
+        {
+          "id": "d",
+          "text": "0,05 Ω"
+        }
+      ],
+      "answer": "c",
+      "explanation": "À partir de U = R × I, on obtient R = U / I = 6 / 0,3 = 20 Ω.",
+      "skills": [
+        "loi-ohm"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "single_choice",
+      "prompt": "Un générateur de 9 V alimente deux dipôles en série. La tension aux bornes du premier dipôle est 4 V. Quelle est la tension aux bornes du second ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "13 V"
+        },
+        {
+          "id": "b",
+          "text": "5 V"
+        },
+        {
+          "id": "c",
+          "text": "9 V"
+        },
+        {
+          "id": "d",
+          "text": "4 V"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Dans la maille, la somme algébrique des tensions est nulle. Avec les tensions prises selon la convention usuelle : 9 = 4 + U₂, donc U₂ = 5 V.",
+      "skills": [
+        "loi-mailles"
+      ]
+    },
+    {
+      "id": "q8",
+      "type": "single_choice",
+      "prompt": "Quelle relation vérifie un conducteur ohmique de résistance constante R ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "U = R / I"
+        },
+        {
+          "id": "b",
+          "text": "I = R × U"
+        },
+        {
+          "id": "c",
+          "text": "U = R + I"
+        },
+        {
+          "id": "d",
+          "text": "U = R × I"
+        }
+      ],
+      "answer": "d",
+      "explanation": "La tension U est proportionnelle à l’intensité I. Le coefficient de proportionnalité est la résistance R.",
+      "skills": [
+        "loi-ohm"
+      ]
+    }
+  ]
+}

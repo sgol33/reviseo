@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "id": "seconde-ses-production-01",
+  "version": 1,
+  "title": "Les bases de la production",
+  "educationLevel": "Seconde",
+  "subject": "Sciences économiques et sociales",
+  "chapter": "La production",
+  "difficulty": 1,
+  "description": "Biens, services, production marchande et facteurs de production.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "prompt": "Lequel des exemples suivants est un bien ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un cours de piano"
+        },
+        {
+          "id": "b",
+          "text": "Un vélo"
+        },
+        {
+          "id": "c",
+          "text": "Une consultation médicale"
+        },
+        {
+          "id": "d",
+          "text": "Un trajet en bus"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Un bien est un produit matériel. Un vélo est un objet que l’on peut posséder. Les autres exemples sont des services.",
+      "skills": [
+        "biens-services"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "single_choice",
+      "prompt": "Quel exemple correspond à un service ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une paire de chaussures"
+        },
+        {
+          "id": "b",
+          "text": "Un livre imprimé"
+        },
+        {
+          "id": "c",
+          "text": "Une séance de coiffure"
+        },
+        {
+          "id": "d",
+          "text": "Une raquette"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Une séance de coiffure est une prestation : elle ne consiste pas principalement à fournir un objet matériel.",
+      "skills": [
+        "biens-services"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "single_choice",
+      "prompt": "Quel acteur produit principalement des services d’enseignement non marchands ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Un lycée public"
+        },
+        {
+          "id": "b",
+          "text": "Un fabricant de vélos"
+        },
+        {
+          "id": "c",
+          "text": "Un supermarché"
+        },
+        {
+          "id": "d",
+          "text": "Un restaurant privé"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Un lycée public fournit principalement un service non marchand, financé notamment par les prélèvements obligatoires.",
+      "skills": [
+        "production-non-marchande"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "single_choice",
+      "prompt": "Une entreprise vend ses boissons à un prix couvrant plus de la moitié de leur coût de production. De quel type de production s’agit-il ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Une production domestique"
+        },
+        {
+          "id": "b",
+          "text": "Une production non marchande"
+        },
+        {
+          "id": "c",
+          "text": "Une activité sans production"
+        },
+        {
+          "id": "d",
+          "text": "Une production marchande"
+        }
+      ],
+      "answer": "d",
+      "explanation": "Une production est marchande lorsque les produits sont vendus à un prix économiquement significatif.",
+      "skills": [
+        "production-marchande"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "single_choice",
+      "prompt": "Dans une boulangerie, quel élément correspond au facteur travail ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le four"
+        },
+        {
+          "id": "b",
+          "text": "Le boulanger salarié"
+        },
+        {
+          "id": "c",
+          "text": "La farine"
+        },
+        {
+          "id": "d",
+          "text": "Le local"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Le facteur travail désigne l’activité humaine participant à la production. Le four est du capital productif et la farine une consommation intermédiaire.",
+      "skills": [
+        "facteurs-production"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "single_choice",
+      "prompt": "Quel élément est du capital productif pour une boulangerie ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Le temps de travail du boulanger"
+        },
+        {
+          "id": "b",
+          "text": "La farine utilisée"
+        },
+        {
+          "id": "c",
+          "text": "Le four utilisé pendant plusieurs années"
+        },
+        {
+          "id": "d",
+          "text": "Le pain vendu"
+        }
+      ],
+      "answer": "c",
+      "explanation": "Le capital productif correspond aux moyens durables utilisés pour produire. Le four permet de produire pendant plusieurs années.",
+      "skills": [
+        "facteurs-production"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "single_choice",
+      "prompt": "Une association peut-elle produire des services non marchands ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oui, par exemple si elle propose gratuitement des ateliers"
+        },
+        {
+          "id": "b",
+          "text": "Non, toutes les associations vendent des biens"
+        },
+        {
+          "id": "c",
+          "text": "Non, seules les administrations produisent"
+        },
+        {
+          "id": "d",
+          "text": "Oui, mais uniquement si elle réalise du profit"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Une association peut proposer des services gratuits ou à un prix non économiquement significatif. Elle peut aussi avoir des activités marchandes.",
+      "skills": [
+        "organisations-productives"
+      ]
+    },
+    {
+      "id": "q8",
+      "type": "single_choice",
+      "prompt": "Une entreprise vend 20 articles à 5 € chacun. Quel est son chiffre d’affaires ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25 €"
+        },
+        {
+          "id": "b",
+          "text": "4 €"
+        },
+        {
+          "id": "c",
+          "text": "15 €"
+        },
+        {
+          "id": "d",
+          "text": "100 €"
+        }
+      ],
+      "answer": "d",
+      "explanation": "Le chiffre d’affaires est la quantité vendue multipliée par le prix unitaire : 20 × 5 = 100 €. Ce n’est pas nécessairement le bénéfice.",
+      "skills": [
+        "chiffre-affaires"
+      ]
+    }
+  ]
+}
