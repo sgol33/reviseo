@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef } from 'vue'
+import MathText from '../components/MathText.vue'
+import { mathWarnings } from '../presentation/math.ts'
 import { MAX_IMPORT_BYTES, parseQuizImport } from '../engine/import.ts'
 import { answerText } from '../engine/quiz.ts'
 import type { Quiz } from '../engine/types.ts'
@@ -10,11 +12,12 @@ const emit = defineEmits<{ home: []; published: []; busy: [value: boolean] }>()
 const text = ref('')
 const preview = shallowRef<Quiz | null>(null)
 const error = ref('')
+const warnings = ref<string[]>([])
 const success = ref<ImportResult | null>(null)
 const busy = ref(false)
 let fileGeneration = 0
 
-function clearPreview() { preview.value = null; success.value = null; error.value = '' }
+function clearPreview() { preview.value = null; success.value = null; error.value = ''; warnings.value = [] }
 function edit() { ++fileGeneration; clearPreview() }
 async function readFile(event: Event) {
   const input = event.target as HTMLInputElement
@@ -34,11 +37,11 @@ async function readFile(event: Event) {
 }
 function validate() {
   clearPreview()
-  try { preview.value = parseQuizImport(text.value) }
+  try { preview.value = parseQuizImport(text.value); warnings.value = mathWarnings(preview.value) }
   catch (cause) { error.value = cause instanceof Error ? cause.message : 'Le quiz est invalide.' }
 }
 async function submit() {
-  if (!preview.value || busy.value) return
+  if (!preview.value || busy.value || warnings.value.length) return
   const quiz = preview.value
   busy.value = true
   emit('busy', true)
@@ -75,29 +78,33 @@ async function submit() {
     </div>
     <p v-if="error" class="inline-error submission-error" role="alert">{{ error }}</p>
     <template v-if="preview">
+      <div v-if="warnings.length" class="inline-error submission-error" role="alert">
+        <strong>Formules LaTeX à corriger avant publication :</strong>
+        <ul><li v-for="warning in warnings" :key="warning">{{ warning }}</li></ul>
+      </div>
       <div class="admin-card">
         <p class="correct" role="status">Format valide · {{ preview.questions.length }} questions</p>
-        <h2>{{ preview.title }}</h2>
+        <h2><MathText :text="preview.title" /></h2>
         <p class="muted">{{ preview.educationLevel }} · {{ preview.subject }} · {{ preview.chapter }}</p>
         <p class="muted">{{ preview.id }} · Version {{ preview.version }} · Niveau {{ preview.difficulty }} / 4</p>
-        <p v-if="preview.description">{{ preview.description }}</p>
+        <p v-if="preview.description"><MathText :text="preview.description" /></p>
       </div>
       <div class="admin-preview">
         <h2>Aperçu des questions et corrigés</h2>
         <details v-for="(q, index) in preview.questions" :key="q.id" class="correction-card" :open="index === 0">
-          <summary>{{ index + 1 }}. {{ q.prompt }}</summary>
+          <summary>{{ index + 1 }}. <MathText :text="q.prompt" /></summary>
           <ul v-if="q.type === 'single_choice' || q.type === 'multiple_choice'" class="preview-options"><li v-for="option in q.options" :key="option.id" :class="{correct: Array.isArray(q.answer) ? q.answer.includes(option.id) : option.id === q.answer}">
-            {{ option.text }}<strong v-if="Array.isArray(q.answer) ? q.answer.includes(option.id) : option.id === q.answer"> — Bonne réponse</strong>
+            <MathText :text="option.text" /><strong v-if="Array.isArray(q.answer) ? q.answer.includes(option.id) : option.id === q.answer"> — Bonne réponse</strong>
           </li></ul>
-          <p v-else class="correct"><strong>Réponse correcte :</strong> {{ answerText(q,q.answer) }}</p>
-          <p v-if="q.type === 'numeric'" class="muted">Tolérance absolue : ±{{ q.tolerance ?? 0 }}</p>
-          <p class="explanation">{{ q.explanation }}</p>
+          <p v-else class="correct"><strong>Réponse correcte :</strong> <MathText :text="answerText(q,q.answer)" /></p>
+          <p v-if="q.type === 'numeric'" class="muted">Tolérance absolue : ±{{ String(q.tolerance ?? 0).replace('.',',') }}</p>
+          <p class="explanation"><MathText :text="q.explanation" /></p>
           <p class="muted">Compétences : {{ q.skills.join(', ') }}</p>
         </details>
       </div>
       <div class="admin-card">
         <p class="muted">La publication rend le quiz accessible aux comptes connectés. Pour corriger un quiz existant, utilise son même identifiant et la version suivante ; l’ancienne version et ses résultats sont conservés.</p>
-        <button class="primary-button" :disabled="busy" @click="submit">{{ busy ? 'Publication…' : 'Publier le quiz' }}</button>
+        <button class="primary-button" :disabled="busy || warnings.length > 0" @click="submit">{{ busy ? 'Publication…' : 'Publier le quiz' }}</button>
       </div>
     </template>
   </section>

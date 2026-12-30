@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import MathText from '../components/MathText.vue'
 import type { AttemptSummary } from '../engine/types.ts'
 
 defineProps<{ attempts: AttemptSummary[]; loading: boolean; error: string }>()
@@ -20,7 +21,7 @@ const formatDate = (value: string) => new Date(value).toLocaleString('fr-FR', {
     <div v-else class="history-list">
       <article v-for="attempt in attempts" :key="attempt.id" class="history-item">
         <div>
-          <h2>{{ attempt.title }}</h2>
+          <h2><MathText :text="attempt.title" /></h2>
           <p class="muted">{{ formatDate(attempt.completedAt) }} · Version {{ attempt.quizVersion }}</p>
         </div>
         <strong class="history-score">{{ attempt.score }} / {{ attempt.total }}</strong>

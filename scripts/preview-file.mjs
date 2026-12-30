@@ -17,7 +17,17 @@ if (!scriptTag || !styleTag) {
   throw new Error('Le build doit contenir un script et une feuille de style.')
 }
 const js = await readFile(resolve(dirname(input), scriptTag[1]), 'utf8')
-const css = await readFile(resolve(dirname(input), styleTag[1]), 'utf8')
+const cssFile = resolve(dirname(input), styleTag[1])
+let css = await readFile(cssFile, 'utf8')
+// Les fontes KaTeX émises par Vite sont relatives à la feuille de style.
+// Pour l'aperçu autonome, incorporer chaque fonte plutôt que charger un CDN.
+for (const match of [...css.matchAll(/url\((['"]?)(\.\/[^)'"]+\.(?:woff2?|ttf))\1\)/g)]) {
+  const name = match[2]
+  const extension = name.split('.').at(-1)
+  const mime = extension === 'ttf' ? 'font/ttf' : 'font/' + extension
+  const bytes = await readFile(resolve(dirname(cssFile), name))
+  css = css.replace(match[0], 'url(data:' + mime + ';base64,' + bytes.toString('base64') + ')')
+}
 if (/\bimport\s*\(/.test(js) || /<link\b[^>]*rel="modulepreload"/i.test(html)) {
   throw new Error('Le build utilise plusieurs modules ; utiliser npm run preview.')
 }

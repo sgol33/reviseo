@@ -74,7 +74,7 @@ progress::-moz-progress-bar { background: var(--brand); border-radius: 10px; }
 .option:hover { border-color: #8da597; }
 .option-selected { background: #eaf3eb; border-color: var(--brand); }
 .option input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--brand); }
-.option span { min-width: 0; overflow-wrap: anywhere; }
+.option > span { min-width: 0; overflow-wrap: anywhere; }
 .quiz-navigation { display: flex; gap: 12px; justify-content: space-between; margin-top: 18px; align-items: stretch; }
 .result-summary { text-align: center; padding: 32px 22px; }
 .result-summary h1 { margin-top: 7px; font-size: clamp(1.7rem, 4vw, 2.3rem); }
@@ -174,3 +174,14 @@ progress::-moz-progress-bar { background: var(--brand); border-radius: 10px; }
 .numeric-input-row input { min-width: 0; width: min(100%, 300px); border: 1px solid #c5d4cb; border-radius: 10px; min-height: 50px; padding: 10px 12px; font-size: 1.15rem; color: var(--ink); background: #fff; }
 .numeric-input-row input[aria-invalid=true] { border-color: #a13e31; }
 .numeric-unit { color: var(--muted); font-weight: 650; overflow-wrap: anywhere; }
+
+/* Le texte du quiz reste du texte ; seules les formules KaTeX ont un rendu HTML.
+   Les expressions trop longues défilent localement sur un petit écran. */
+.math-text { min-width: 0; max-width: 100%; white-space: pre-line; overflow-wrap: anywhere; }
+.math-inline, .math-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; overflow-wrap: normal; white-space: nowrap; letter-spacing: normal; }
+.math-inline { display: inline-block; vertical-align: middle; padding: 2px 0; }
+.math-display { display: block; padding: 4px 0; }
+.math-display .katex-display { margin: .4em 0; width: max-content; min-width: 100%; }
+.math-error { color: #a13e31; white-space: pre-wrap; overflow-wrap: anywhere; }
+.correction-card { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.question-options legend, .history-item > div { min-width: 0; max-width: 100%; }

@@ -1,4 +1,4 @@
-# Sécurité – Réviséo v0.5
+# Sécurité – Réviséo v0.6
 
 ## Périmètre
 
@@ -22,6 +22,10 @@ L'application est destinée à la révision formative : une fois un quiz corrig�
 - La fonction `import_quiz` n'autorise l'écriture qu'à un profil `admin` vérifié côté serveur. Les refus d'accès ne dépendent pas de la visibilité du bouton. Toutes les valeurs importées sont validées indépendamment côté PostgreSQL (structure, types, tailles, unicités et références).
 - L'import est transactionnel, sérialisé par verrou et ne remplace jamais une version existante. Les nouveaux libellés de taxonomie sont créés si nécessaire, les questions et corrigés sont stockés séparément. La publication intervient en dernier. Les élèves ne reçoivent pas les corrigés ni les tolérances numériques avant la soumission. Les réponses et corrigés sont stockés en JSONB typé ; le serveur contrôle les choix multiples, les booléens et les saisies numériques indépendamment du navigateur. Les interfaces v1 restent compatibles et les lecteurs v2 exigent une session authentifiée.
 - Aucun fichier importé, corrigé privé ni brouillon n'est écrit dans le stockage local, envoyé à GitHub ou précaché. La prévisualisation est effacée en quittant l'écran.
+
+## Rendu mathématique
+
+Le texte d'origine n’est jamais inséré comme HTML. Seul le résultat de KaTeX est rendu comme balisage, avec commandes de confiance refusées, mode strict et limites de taille et d'expansion. Les erreurs sont affichées comme texte littéral. Les énoncés, options et corrections restent en base sous forme de texte ; la validation LaTeX de l’interface complète la validation du contrat existant sans modifier les droits d'accès. Les polices sont distribuées avec les fichiers statiques ; aucun service externe ne reçoit les formules.
 
 ## Vérification
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import MathText from '../components/MathText.vue'
 import type { QuizSummary } from '../engine/types.ts'
 
 const props = defineProps<{ quizzes: QuizSummary[]; busy?: boolean }>()
@@ -36,8 +37,8 @@ const groups = computed(() => {
             <span>{{ quiz.chapter }}</span>
             <span class="difficulty">Niveau {{ quiz.difficulty }} / 4</span>
           </div>
-          <h4>{{ quiz.title }}</h4>
-          <p v-if="quiz.description">{{ quiz.description }}</p>
+          <h4><MathText :text="quiz.title" /></h4>
+          <p v-if="quiz.description"><MathText :text="quiz.description" /></p>
           <div class="quiz-card-footer">
             <span>{{ quiz.questionCount }} questions</span>
             <button type="button" class="primary-button" :disabled="busy" @click="emit('start', quiz)">Commencer <span aria-hidden="true">→</span></button>

@@ -29,3 +29,8 @@ Le contrat `PublicQuiz` ne contient ni réponse correcte ni explication. Les éc
 ## Étape 5a – types de questions
 
 Le format JSON v2 étend v1 sans en changer les quiz existants. `QuestionInput` sélectionne le contrôle adapté à chaque type ; la notation locale et les fonctions PostgreSQL appliquent les mêmes règles (choix multiples sans crédit partiel, booléens, comparaison numérique décimale à tolérance absolue). Les réponses et les corrigés utilisent un type JSONB ; les anciens lecteurs de catalogue/quiz restent disponibles pour le format v1. Les lecteurs v2 n'exposent ni solution, ni explication, ni tolérance avant correction. Aucun ajout de dépendance pour ces nouveaux types.
+
+
+## Étape 5b.1 – LaTeX
+
+Le composant `MathText` et le module `src/presentation/math.ts` rendent les formules dans les champs textuels existants. Les formules ne modifient pas les structures, les RPC ni les règles de notation. KaTeX produit du HTML accompagné de MathML ; le texte ordinaire est échappé par Vue. Les fonts KaTeX font partie des actifs publics précachés. La validation de présentation signale les erreurs avant publication dans l'espace administrateur.

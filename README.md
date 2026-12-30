@@ -1,6 +1,6 @@
 # Réviséo — Révisions scolaires
 
-Version 0.5 (étape 5a). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
+Version 0.6 (étape 5b.1). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
 
 ## Démarrer
 
@@ -28,6 +28,7 @@ Pour un aperçu local sans démarrer de serveur, exécuter `npm run preview:file
 - Catalogue organisé par niveau et matière à partir de quiz JSON.
 - Questions à choix unique et multiples, vrai/faux et réponse numérique avec tolérance configurable ; navigation et modification des réponses avant validation.
 - Correction détaillée, note, historique et nouvelle tentative.
+- Formules LaTeX dans les contenus textuels du quiz, avec KaTeX et polices locales.
 - Import de quiz JSON par un administrateur : aperçu, validation serveur, publication et versionnement.
 - Deux quiz publics de démonstration pour la seconde : SES et physique-chimie.
 
@@ -37,6 +38,7 @@ En mode démo sans configuration, les résultats sont temporaires et les deux ex
 
 - `src/engine/` : types, validation et règles de notation sans Vue.
 - `src/views/` et `src/components/` : interface.
+- `src/presentation/` : rendu sécurisé des formules, indépendant de la notation.
 - `src/services/` : adaptateurs démo/Supabase et authentification.
 - `supabase/migrations/` : tables, sécurité RLS, fonctions et exemples publics.
 - `supabase/tests/` : vérifications d’intégration de sécurité.

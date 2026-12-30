@@ -153,3 +153,20 @@ test('un actif précaché est servi sans nouvelle requête réseau', async () =>
   assert.equal(worker.networkCalls.length, 0)
   assert.equal(worker.request(url + '?private=1'), undefined)
 })
+
+test('les fontes KaTeX sont locales et précachées, sans CDN', async () => {
+  const worker = setupWorker()
+  await worker.lifecycle('install')
+  const records = [...worker.storage.values()][0]
+  const cssFiles = [...records.keys()].filter(url=>url.endsWith('.css'))
+  let fontCount = 0
+  for (const url of cssFiles) {
+    const css = await read(new URL(url).pathname.replace('/reviseo/', ''), 'utf8')
+    for (const match of css.matchAll(/url\((['"]?)([^)'"]+\.(?:woff2?|ttf))\1\)/g)) {
+      const font = new URL(match[2],url).href
+      assert.ok(records.has(font),'Fonte non précachée : '+font)
+      fontCount++
+    }
+  }
+  assert.ok(fontCount > 0,'Aucune fonte KaTeX détectée')
+})

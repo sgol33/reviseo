@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import MathText from '../components/MathText.vue'
 import { answerText } from '../engine/quiz.ts'
 import type { PublicQuiz, QuizResult } from '../engine/types.ts'
 
@@ -19,7 +20,7 @@ const corrections = computed(() => props.quiz.questions.map(question => {
 <template>
   <section class="results-screen">
     <div class="result-summary">
-      <p class="muted">{{ quiz.title }}</p>
+      <p class="muted"><MathText :text="quiz.title" /></p>
       <h1 tabindex="-1">Quiz terminé !</h1>
       <div class="score" aria-label="Score">
         {{ result.score }}<span> / {{ result.total }}</span>
@@ -39,11 +40,11 @@ const corrections = computed(() => props.quiz.questions.map(question => {
           <span aria-hidden="true">{{ item.assessment.isCorrect ? '✓' : '×' }}</span>
           {{ item.assessment.isCorrect ? 'Bonne réponse' : 'À revoir' }}
         </div>
-        <h3>{{ position + 1 }}. {{ item.question.prompt }}</h3>
-        <p><strong>Ta réponse :</strong> {{ item.selected }}</p>
-        <p v-if="!item.assessment.isCorrect"><strong>Réponse correcte :</strong> {{ item.correct }}</p>
-        <p v-if="item.question.type === 'numeric' && item.assessment.tolerance" class="muted">Tolérance absolue : ±{{ item.assessment.tolerance }}{{ item.question.unit ? ' ' + item.question.unit : '' }}</p>
-        <p class="explanation">{{ item.assessment.explanation }}</p>
+        <h3>{{ position + 1 }}. <MathText :text="item.question.prompt" /></h3>
+        <p><strong>Ta réponse :</strong> <MathText :text="item.selected" /></p>
+        <p v-if="!item.assessment.isCorrect"><strong>Réponse correcte :</strong> <MathText :text="item.correct" /></p>
+        <p v-if="item.question.type === 'numeric' && item.assessment.tolerance" class="muted">Tolérance absolue : ±{{ String(item.assessment.tolerance).replace('.',',') }}{{ item.question.unit ? ' ' + item.question.unit : '' }}</p>
+        <p class="explanation"><MathText :text="item.assessment.explanation" /></p>
       </article>
     </section>
   </section>

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "id": "seconde-maths-calcul-litteral-01",
+  "version": 1,
+  "title": "Calcul littéral : expressions en \\(x\\)",
+  "educationLevel": "Seconde",
+  "subject": "Mathématiques",
+  "chapter": "Calcul littéral",
+  "difficulty": 1,
+  "description": "Développer, factoriser et calculer avec des expressions algébriques, de \\(x^2\\) aux fractions.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "prompt": "Développe l'expression \\[(x+3)^2.\\]",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\(x^2+9\\)"
+        },
+        {
+          "id": "b",
+          "text": "\\(x^2+6x+9\\)"
+        },
+        {
+          "id": "c",
+          "text": "\\(x^2+3x+9\\)"
+        }
+      ],
+      "answer": "b",
+      "explanation": "On utilise l'identité remarquable : \\[(a+b)^2=a^2+2ab+b^2.\\] Ici \\(a=x\\) et \\(b=3\\).",
+      "skills": [
+        "developpement"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "Quelles expressions sont égales à \\(6x+12\\) pour tout réel \\(x\\) ?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\(6(x+2)\\)"
+        },
+        {
+          "id": "b",
+          "text": "\\(2(3x+6)\\)"
+        },
+        {
+          "id": "c",
+          "text": "\\(6(x+12)\\)"
+        }
+      ],
+      "answer": [
+        "a",
+        "b"
+      ],
+      "explanation": "En développant, \\(6(x+2)=6x+12\\) et \\(2(3x+6)=6x+12\\).",
+      "skills": [
+        "factorisation"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "true_false",
+      "prompt": "Pour tout réel \\(x\\), \\[x^2-4=(x-2)(x+2).\\]",
+      "answer": true,
+      "explanation": "C'est l'identité \\(a^2-b^2=(a-b)(a+b)\\) avec \\(b=2\\).",
+      "skills": [
+        "identites-remarquables"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "prompt": "Calcule \\[\\frac{3x+1}{2}\\] pour \\(x=3\\).",
+      "answer": 5,
+      "explanation": "On remplace \\(x\\) par 3 : \\[\\frac{3\\times3+1}{2}=\\frac{10}{2}=5.\\]",
+      "skills": [
+        "substitution",
+        "fractions"
+      ]
+    }
+  ]
+}

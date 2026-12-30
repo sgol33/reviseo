@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import MathText from '../MathText.vue'
 import type { Answer, PublicQuestion } from '../../engine/types.ts'
 import { validNumericInput } from '../../engine/numeric.ts'
 
@@ -19,14 +20,14 @@ const invalidNumber = computed(() => props.question.type === 'numeric' && typeof
 
 <template>
   <fieldset class="question-options" :disabled="disabled">
-    <legend tabindex="-1">{{ question.prompt }}</legend>
+    <legend tabindex="-1"><MathText :text="question.prompt" /></legend>
     <template v-if="question.type === 'single_choice' || question.type === 'multiple_choice'">
       <p class="question-instruction">{{ question.type === 'multiple_choice' ? 'Coche toutes les bonnes réponses.' : 'Choisis une seule réponse.' }}</p>
       <label v-for="option in question.options" :key="option.id" class="option"
         :class="{ 'option-selected': question.type === 'multiple_choice' ? multiple.includes(option.id) : selected === option.id }">
         <input v-if="question.type === 'multiple_choice'" type="checkbox" :value="option.id" :checked="multiple.includes(option.id)" @change="toggle(option.id)" />
         <input v-else type="radio" :name="question.id" :value="option.id" :checked="selected === option.id" @change="emit('select',option.id)" />
-        <span>{{ option.text }}</span>
+        <MathText :text="option.text" />
       </label>
     </template>
     <template v-else-if="question.type === 'true_false'">

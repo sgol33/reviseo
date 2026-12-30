@@ -101,6 +101,36 @@ La réponse est un booléen JSON (`true` ou `false`, sans guillemets). Ne pas aj
 - Le quiz vaut un point par question, sans pénalité. Il doit être complet avant correction.
 - Les difficultés sont progressives : 1 découverte, 2 application, 3 consolidation, 4 synthèse.
 
+## Formules mathématiques (Réviséo 0.6 et versions suivantes)
+
+Utiliser les délimiteurs LaTeX explicites `\(...\)` (formule dans le texte) et `\[...\]` (formule centrée sur sa propre ligne). En JSON, chaque antislash est doublé.
+
+Par exemple :
+
+```json
+{
+  "id": "q1",
+  "type": "single_choice",
+  "prompt": "Calculer \\(\\frac{1}{2}+\\frac{1}{3}\\).",
+  "options": [
+    { "id": "a", "text": "\\(\\frac{2}{5}\\)" },
+    { "id": "b", "text": "\\(\\frac{5}{6}\\)" }
+  ],
+  "answer": "b",
+  "explanation": "On utilise le dénominateur commun 6 : \\[\\frac{3}{6}+\\frac{2}{6}=\\frac{5}{6}.\\]",
+  "skills": ["fractions"]
+}
+```
+
+- Les champs `title`, `description`, `prompt`, `options[].text` et `explanation` acceptent du texte et du LaTeX. Les libellés de taxonomie et les unités restent du texte simple.
+- Le format JSON reste en version 1 ou 2 : aucun nouveau champ ni migration SQL. Les anciennes versions de l'application affichent le source LaTeX en texte brut ; actualiser Réviséo avant de commencer ces quiz.
+- Les délimiteurs `$` et `$$` ne sont pas interprétés pour éviter de modifier les textes déjà existants. Utiliser uniquement les deux délimiteurs ci-dessus.
+- KaTeX rend les formules avec les polices intégrées à la PWA, sans service tiers. Ce n'est pas un compilateur LaTeX complet : seules les commandes mathématiques reconnues par KaTeX sont acceptées ; les commandes d'inclusion d'images, de liens, de HTML et d'accès à des ressources externes sont refusées. Une formule est limitée à 2 000 caractères, avec expansion des macros et taille bornées.
+- La prévisualisation indique les champs dont les formules sont illisibles et bloque la publication depuis l'interface tant qu'ils ne sont pas corrigés. Un ancien contenu ou un import RPC direct contenant une formule invalide reste lisible sous forme de source (signalée), sans interpréter de HTML brut.
+- Le LaTeX ne change pas la notation : les réponses numériques restent des nombres, les choix restent identifiés par leurs identifiants. Il n'y a pas de moteur de calcul symbolique.
+
+Un exemple complet de quatre questions figure dans `tests/fixtures/latex-quiz.json`.
+
 ## Importer dans Réviséo
 
 1. Connecte-toi avec le compte administrateur et ouvre **Importer un quiz**.
@@ -112,4 +142,4 @@ Les libellés de niveau, matière et chapitre sont libres ; leur casse et leurs 
 
 Chaque champ de texte est limité à 4 000 caractères, chaque question à choix à 2–8 propositions ; chaque question comporte 1–20 compétences distinctes. Les identifiants utilisent 1–80 caractères minuscules sans espaces (lettres ASCII, chiffres, tirets et underscores). Aucun champ supplémentaire n’est accepté. La taille du JSON transmis (sous la représentation de PostgreSQL) doit aussi rester sous 1 Mio.
 
-Seuls les exemples publics sont inclus dans le code source. Les quiz privés doivent rester hors du dépôt et être importés directement depuis l’application. Les anciens quiz de version de format 1 restent valides sans modification. Utiliser `schemaVersion: 2` pour mélanger librement les quatre types de questions. Les clients antérieurs à Réviséo 0.5 ne voient que les quiz actifs de format 1 ; ils doivent être actualisés pour accéder aux quiz de format 2. Un exemple complet est disponible dans `tests/fixtures/mixed-quiz.json`. LaTeX et les illustrations ne sont pas encore pris en charge.
+Seuls les exemples publics sont inclus dans le code source. Les quiz privés doivent rester hors du dépôt et être importés directement depuis l’application. Les anciens quiz de version de format 1 restent valides sans modification. Utiliser `schemaVersion: 2` pour mélanger librement les quatre types de questions. Les clients antérieurs à Réviséo 0.5 ne voient que les quiz actifs de format 1 ; ils doivent être actualisés pour accéder aux quiz de format 2. Un exemple complet est disponible dans `tests/fixtures/mixed-quiz.json`. Les illustrations sont prévues pour l’étape suivante.

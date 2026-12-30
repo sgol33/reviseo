@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
+import MathText from '../components/MathText.vue'
 import type { Answer, Answers, PublicQuiz } from '../engine/types.ts'
 import { answeredCount, validAnswer } from '../engine/quiz.ts'
 import QuestionInput from '../components/questions/QuestionInput.vue'
@@ -58,7 +59,7 @@ function quit() {
     <button class="text-button" type="button" :disabled="submitting" @click="quit">← Quitter le quiz</button>
     <div class="quiz-heading">
       <p class="muted">{{ quiz.educationLevel }} · {{ quiz.subject }} · Niveau {{ quiz.difficulty }}</p>
-      <h1 tabindex="-1">{{ quiz.title }}</h1>
+      <h1 tabindex="-1"><MathText :text="quiz.title" /></h1>
     </div>
     <QuizProgress :current="index + 1" :total="quiz.questions.length" :answered="count" />
     <div ref="questionCard" class="question-card">
