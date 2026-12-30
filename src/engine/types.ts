@@ -23,6 +23,8 @@ export interface QuizMetadata {
   subject: string
   chapter: string
   difficulty: Difficulty
+  /** Banque facultative : nombre de questions réellement posées. */
+  drawCount?: number
   description?: string
 }
 export interface QuizSummary extends QuizMetadata { questionCount: number }

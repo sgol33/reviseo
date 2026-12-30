@@ -1,6 +1,6 @@
 # Réviséo — Révisions scolaires
 
-Version 0.7.1 (étape 6a). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
+Version 0.8.0 (étape 6b.1). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
 
 ## Démarrer
 
@@ -28,6 +28,7 @@ Pour un aperçu local sans démarrer de serveur, exécuter `npm run preview:file
 - Catalogue organisé par niveau et matière à partir de quiz JSON.
 - Questions à choix unique et multiples, vrai/faux et réponse numérique avec tolérance configurable ; navigation et modification des réponses avant validation.
 - Correction détaillée, note, historique et nouvelle tentative.
+- Banques de questions : tirage aléatoire sans doublon équilibré par compétence, avec priorité légère aux erreurs antérieures.
 - Formules LaTeX dans les contenus textuels du quiz, avec KaTeX et polices locales.
 - Import de quiz JSON par un administrateur : aperçu, validation serveur, publication et versionnement.
 - Suivi administrateur : sélection du compte élève, statistiques par chapitre et compétence, historique et détail des erreurs sur la version réellement passée.

@@ -1,5 +1,6 @@
 import { loadDemoQuizzes } from './catalog.ts'
 import { scoreQuiz } from '../engine/quiz.ts'
+import { drawQuestions } from '../engine/draw.ts'
 import type { PublicQuiz, Quiz, QuizSummary } from '../engine/types.ts'
 import type { QuizRepository } from './repository.ts'
 
@@ -32,10 +33,22 @@ export function createDemoRepository(): QuizRepository {
     if (!quiz) throw new Error('Ce quiz de démonstration est indisponible.')
     return quiz
   }
+  let current: {attemptId:string;quiz:Quiz} | undefined
   return {
     async list() { return quizzes.map(summarize) },
-    async get(id, version) { return publicQuiz(getQuiz(id, version)) },
-    async submit(_attemptId, quiz, answers) { return scoreQuiz(getQuiz(quiz.id, quiz.version), answers) },
+    async get(id, version, attemptId) {
+      const full = getQuiz(id, version)
+      const {drawCount,...metadata} = full
+      const quiz = drawCount === undefined ? full : {...metadata,questions:drawQuestions(full.questions,drawCount)}
+      current = {attemptId,quiz}
+      return {...publicQuiz(quiz),...(drawCount === undefined ? {} : {drawCount})}
+    },
+    async submit(attemptId, quiz, answers) {
+      if (!current || current.attemptId !== attemptId || current.quiz.id !== quiz.id || current.quiz.version !== quiz.version) {
+        throw new Error('Ce tirage de démonstration n’est plus disponible.')
+      }
+      return scoreQuiz(current.quiz, answers)
+    },
     async history() { return [] },
   }
 }

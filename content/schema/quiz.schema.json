@@ -69,6 +69,11 @@
           }
         ]
       }
+    },
+    "drawCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
     }
   },
   "definitions": {

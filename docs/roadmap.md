@@ -10,8 +10,9 @@
    - 5b.2. Illustrations et schémas : à réaliser ensuite.
 6. Historique, statistiques par compétence et révisions ciblées.
    - 6a. Suivi administrateur (v0.7) : sélection d'un compte élève, statistiques par chapitre et compétence, historique et détail des réponses sur les versions originales. 47 tests unitaires et 7 tests PWA réussis ; migration 5 et quatre suites SQL validées le 30 décembre 2026. Interface testée sur viewport 390 × 844 avec données fictives (statistiques, détail des erreurs, changement d’élève et état vide). Frontend v0.7 déployé (05b378f) et suivi du compte élève vérifié sur le site publié.
-   - v0.7.1 : classement des quiz d’une même série par niveau de difficulté, au sein du chapitre ; 52 tests unitaires et 7 tests PWA validés, sans migration Supabase. Déploiement frontend à effectuer.
-   - 6b. Révisions ciblées sur les erreurs : à réaliser ensuite.
+   - v0.7.1 : classement des quiz d’une même série par niveau de difficulté, au sein du chapitre ; 52 tests unitaires et 7 tests PWA validés, sans migration Supabase. Frontend v0.7.1 déployé (83b32bf).
+   - 6b.1. Banques aléatoires (v0.8) : tirage serveur équilibré, léger biais selon les erreurs, historique préservé ; migration 6 et cinq suites SQL validées le 30 décembre 2026. Déploiement frontend et import des banques privées à effectuer.
+   - 6b.2. Révisions ciblées sur les erreurs : parcours dédié à réaliser ensuite.
 7. Rôles enseignants, groupes, attributions, résultats de groupe.
 
 Valider chaque étape avant de poursuivre. Ne pas publier de vrais quiz, de clés secrètes ni de données personnelles dans le dépôt. Le projet reste gratuit au départ, sous réserve des limites des offres d'hébergement/authentification.

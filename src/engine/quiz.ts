@@ -14,6 +14,9 @@ export function validAnswer(question: PublicQuestion, answer: unknown): answer i
 /** Invariants entre champs, en complément du JSON Schema. */
 export function assertQuizConsistency(quiz: Quiz): void {
   if (quiz.questions.length === 0) throw new Error('Un quiz doit contenir au moins une question.')
+  if (quiz.drawCount !== undefined && (quiz.schemaVersion !== 2 || !Number.isInteger(quiz.drawCount) || quiz.drawCount < 1 || quiz.drawCount >= quiz.questions.length)) {
+    throw new Error('Le tirage nécessite le format 2 et un nombre de questions strictement inférieur à la taille de la banque.')
+  }
   const questionIds = new Set<string>()
   for (const q of quiz.questions) {
     const id = q.id

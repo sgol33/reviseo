@@ -87,6 +87,7 @@ async function submit() {
         <h2><MathText :text="preview.title" /></h2>
         <p class="muted">{{ preview.educationLevel }} · {{ preview.subject }} · {{ preview.chapter }}</p>
         <p class="muted">{{ preview.id }} · Version {{ preview.version }} · Niveau {{ preview.difficulty }} / 4</p>
+        <p v-if="preview.drawCount" class="muted">Tirage : {{ preview.drawCount }} questions parmi {{ preview.questions.length }}.</p>
         <p v-if="preview.description"><MathText :text="preview.description" /></p>
       </div>
       <div class="admin-preview">

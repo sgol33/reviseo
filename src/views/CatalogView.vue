@@ -41,7 +41,7 @@ const groups = computed(() => {
           <h4><MathText :text="quiz.title" /></h4>
           <p v-if="quiz.description"><MathText :text="quiz.description" /></p>
           <div class="quiz-card-footer">
-            <span>{{ quiz.questionCount }} questions</span>
+            <span>{{ quiz.drawCount ?? quiz.questionCount }} questions<span v-if="quiz.drawCount"> parmi {{ quiz.questionCount }}</span></span>
             <button type="button" class="primary-button" :disabled="busy" @click="emit('start', quiz)">Commencer <span aria-hidden="true">→</span></button>
           </div>
         </article>

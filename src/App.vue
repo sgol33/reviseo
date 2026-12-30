@@ -168,13 +168,14 @@ async function start(summary: QuizSummary) {
   starting.value = true
   actionError.value = ''
   try {
-    const quiz = await repository.get(summary.id, summary.version)
+    const nextAttemptId = crypto.randomUUID()
+    const quiz = await repository.get(summary.id, summary.version, nextAttemptId, summary.drawCount)
     if (stamp !== generation) return
     selectedQuiz.value = quiz
     selectedSummary.value = summary
     result.value = null
     submitError.value = ''
-    attemptId = connected ? crypto.randomUUID() : 'demo'
+    attemptId = nextAttemptId
     attempt.value++
     await navigate('quiz')
   } catch (error) {

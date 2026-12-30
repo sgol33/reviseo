@@ -17,6 +17,7 @@ Le catalogue local charge automatiquement les fichiers JSON de `content/examples
 | difficulty | Entier de 1 à 4 |
 | description | Description facultative |
 | questions | Tableau de 1 à 100 questions |
+| drawCount | Facultatif (format 2, Réviséo ≥ 0.8) : nombre de questions tirées, strictement inférieur à la taille de la banque |
 
 ### Choix unique (`single_choice`, v1 et v2)
 
@@ -148,3 +149,15 @@ Seuls les exemples publics sont inclus dans le code source. Les quiz privés doi
 ### Organiser des séries progressives dans le catalogue (v0.7.1)
 
 Pour que les niveaux d'une même série soient placés côte à côte, garder le même titre de base et le même chapitre, puis ajouter au besoin le suffixe « – Niveau n » (n de 1 à 4, identique au champ `difficulty`). Par exemple « Acte I » et « Acte I – Niveau 2 ». Chaque niveau est un nouveau quiz avec son propre identifiant et sa propre version de contenu. Les chapitres et les séries conservent leur ordre de première apparition dans le catalogue ; au sein d'une série, les difficultés sont croissantes. Ce classement visuel ne modifie pas les données en base et n'impose aucun prérequis.
+
+## Banques de questions (Réviséo ≥ 0.8)
+
+Ajouter `"drawCount": 8` au niveau racine d'un quiz de format 2 contenant par exemple 20 questions. Chaque tentative propose huit questions distinctes. Si le champ est absent, toutes les questions restent obligatoires comme précédemment. Pour une banque, sa valeur est un entier de 1 à 99 strictement inférieur au nombre de questions.
+
+- Le tirage s'effectue côté serveur au démarrage. Il couvre autant de compétences principales que possible (première entrée du tableau `skills`) et privilégie légèrement les compétences moins bien maîtrisées à travers les tentatives antérieures du chapitre. Les autres compétences servent aux statistiques et au calcul des erreurs.
+- Rédiger des questions autonomes : une question ne doit jamais dépendre de la réponse à une autre question. Le sous-ensemble conserve l'ordre pédagogique de la banque et l'ordre des propositions.
+- Des questions peuvent revenir d'une tentative à l'autre. Le score et l'historique correspondent uniquement aux questions réellement posées.
+- Un nouveau démarrage remplace le tirage précédent non terminé du même quiz ; un tirage est valide pendant 24 heures. Les tentatives terminées restent inchangées.
+- Les clients antérieurs à v0.8 ne voient pas les banques ; actualiser la PWA. Les quiz fixes restent compatibles.
+
+Les banques privées restent dans des fichiers locaux ignorés par Git (par exemple `imports.local/`) avant import via l'interface administrateur.
