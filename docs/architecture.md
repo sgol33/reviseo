@@ -34,3 +34,8 @@ Le format JSON v2 étend v1 sans en changer les quiz existants. `QuestionInput` 
 ## Étape 5b.1 – LaTeX
 
 Le composant `MathText` et le module `src/presentation/math.ts` rendent les formules dans les champs textuels existants. Les formules ne modifient pas les structures, les RPC ni les règles de notation. KaTeX produit du HTML accompagné de MathML ; le texte ordinaire est échappé par Vue. Les fonts KaTeX font partie des actifs publics précachés. La validation de présentation signale les erreurs avant publication dans l'espace administrateur.
+
+
+## Étape 6a – suivi des élèves
+
+`AdminProgressView` reçoit trois fonctions de lecture de `src/services/progress.ts`. Les RPC `list_students`, `get_student_progress` et `get_student_attempt` imposent le rôle administrateur en base ; les règles de notation ne changent pas. Les agrégats portent sur les questions corrigées de toutes les tentatives, rattachées à leur version immuable. Une question associée à plusieurs compétences compte une fois dans chacune ; les taux globaux restent pondérés par les questions, pas par les compétences. Les 100 dernières tentatives sont présentées, avec les écarts en points de pourcentage uniquement à version identique. Le détail des erreurs est chargé à la demande. Les indicateurs pédagogiques sont descriptifs : moins de 3 réponses, à confirmer ; sinon, bonne réussite à partir de 80 %. Aucune prescription automatique ni nouvelle donnée personnelle stockée.

@@ -6,6 +6,8 @@ import ResultsView from './views/ResultsView.vue'
 import LoginView from './views/LoginView.vue'
 import HistoryView from './views/HistoryView.vue'
 import AdminImportView from './views/AdminImportView.vue'
+import AdminProgressView from './views/AdminProgressView.vue'
+import { listStudents, getStudentProgress, getStudentAttempt } from './services/progress.ts'
 import { publishQuiz } from './services/admin.ts'
 import PwaInstall from './components/PwaInstall.vue'
 import { createDemoRepository } from './services/demo.ts'
@@ -14,7 +16,7 @@ import { supabase, getProfile } from './services/supabase.ts'
 import type { QuizRepository } from './services/repository.ts'
 import type { Answers, AttemptSummary, Profile, PublicQuiz, QuizResult, QuizSummary, Quiz } from './engine/types.ts'
 
-type Screen = 'catalog' | 'quiz' | 'results' | 'history' | 'admin'
+type Screen = 'catalog' | 'quiz' | 'results' | 'history' | 'admin' | 'progress'
 type Phase = 'demo' | 'checking' | 'signed_out' | 'signed_in' | 'profile_error'
 const connected = Boolean(supabase)
 const phase = ref<Phase>(connected ? 'checking' : 'demo')
@@ -231,6 +233,18 @@ async function showAdmin() {
   actionError.value = ''
   await navigate('admin')
 }
+async function showProgress() {
+  if (profile.value?.role !== 'admin' || starting.value || submitting.value || adminBusy.value || screen.value === 'quiz') return
+  actionError.value = ''
+  await navigate('progress')
+}
+function progressClient() {
+  if (!supabase || profile.value?.role !== 'admin') throw new Error('Droits administrateur requis.')
+  return supabase
+}
+async function loadStudents() { return listStudents(progressClient()) }
+async function loadStudentProgress(id: string) { return getStudentProgress(progressClient(),id) }
+async function loadStudentAttempt(studentId: string,attemptId: string) { return getStudentAttempt(progressClient(),studentId,attemptId) }
 async function importQuiz(quiz: Quiz) {
   if (!supabase || profile.value?.role !== 'admin') throw new Error('Droits administrateur requis.')
   return publishQuiz(supabase, quiz)
@@ -261,6 +275,7 @@ async function importQuiz(quiz: Quiz) {
           <div class="account-name"><strong>{{ profile.displayName }}</strong><span class="muted">{{ roleLabel }}</span></div>
           <div class="account-actions">
             <button type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy" @click="showHistory">Mes résultats</button>
+            <button v-if="profile.role === 'admin'" type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy" @click="showProgress">Suivi des élèves</button>
             <button v-if="profile.role === 'admin'" type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy" @click="showAdmin">Importer un quiz</button>
             <button type="button" class="text-button account-button" :disabled="submitting || adminBusy" @click="logout">Déconnexion</button>
           </div>
@@ -283,6 +298,8 @@ async function importQuiz(quiz: Quiz) {
           @retry="retry" @home="home" />
         <AdminImportView v-else-if="screen === 'admin' && profile?.role === 'admin'" :publish="importQuiz"
           @home="home" @published="loadCatalog" @busy="adminBusy = $event" />
+        <AdminProgressView v-else-if="screen === 'progress' && profile?.role === 'admin'" :key="profile.userId"
+          :load-students="loadStudents" :load-progress="loadStudentProgress" :load-attempt="loadStudentAttempt" @home="home" />
         <HistoryView v-else-if="screen === 'history'" :attempts="attempts" :loading="historyLoading" :error="historyError"
           @home="home" @refresh="loadHistory" />
       </template>

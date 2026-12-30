@@ -185,3 +185,53 @@ progress::-moz-progress-bar { background: var(--brand); border-radius: 10px; }
 .math-error { color: #a13e31; white-space: pre-wrap; overflow-wrap: anywhere; }
 .correction-card { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .question-options legend, .history-item > div { min-width: 0; max-width: 100%; }
+
+/* Suivi des élèves : un écran autonome, adaptatif et limité à la lecture. */
+.progress-screen { max-width: 860px; margin: 0 auto; display: grid; gap: 16px; }
+.progress-screen .page-intro { margin-bottom: 4px; }
+.progress-panel { background: #fff; padding: 18px; border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 12px; min-width: 0; }
+.progress-panel label { font-weight: 650; }
+.progress-picker-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.progress-panel select { min-width: 0; border: 1px solid #c5d4cb; padding: 11px 12px; border-radius: 10px; min-height: 46px; color: var(--ink); background: white; font: inherit; }
+.progress-picker-row select { flex: 1 1 180px; }
+.progress-panel select:focus-visible { outline: 3px solid #a47721; outline-offset: 3px; }
+.progress-pupil { margin-top: 6px; overflow-wrap: anywhere; }
+.progress-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); gap: 10px; }
+.progress-metric { padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 13px; display: flex; flex-direction: column; min-width: 0; }
+.progress-metric strong { font-size: 1.8rem; color: var(--brand); font-variant-numeric: tabular-nums; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.progress-metric span { color: var(--muted); font-size: .85rem; }
+.progress-chapter-list { display: grid; gap: 9px; }
+.progress-chapter { display: grid; gap: 8px; width: 100%; text-align: left; min-width: 0; padding: 12px; background: #fafbf8; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); }
+.progress-chapter.chapter-active { background: #eaf3eb; border-color: var(--brand); }
+.progress-chapter-head, .progress-attempt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
+.progress-chapter-head > div, .progress-attempt-head > div:first-child, .progress-skill > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.progress-chapter-head span, .progress-skill > div:first-child span { display: block; margin-top: 3px; }
+.progress-rate, .attempt-score strong { font-size: 1.15rem; color: var(--brand); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.progress-filter select { width: 100%; }
+.progress-skill-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.progress-skill { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 11px 0; }
+.progress-skill + .progress-skill { border-top: 1px solid var(--line); }
+.skill-right { flex-shrink: 0; text-align: right; display: grid; gap: 4px; font-size: .85rem; }
+.skill-status { border-radius: 999px; padding: 4px 8px; font-weight: 650; }
+.skill-reinforce { color: #962e20; background: #f9e9e4; }
+.skill-steady { color: #246548; background: #e6f1e8; }
+.skill-insufficient { color: #5a5a51; background: #f0efe7; }
+.progress-attempt { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 10px; }
+.progress-attempt h3 { line-height: 1.35; }
+.attempt-score { display: grid; text-align: right; gap: 3px; font-size: .85rem; flex-shrink: 0; }
+.detail-button { justify-self: start; min-height: 40px; padding: 8px 12px; font-size: .88rem; }
+.progress-detail { background: #f6f7f2; border-radius: 11px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+.progress-detail .correction-card { margin: 0; padding: 12px; }
+.show-all-label { display: flex; align-items: center; gap: 8px; font-size: .88rem; }
+.show-all-label input { width: 20px; height: 20px; accent-color: var(--brand); flex-shrink: 0; }
+@media (max-width: 520px) {
+  .progress-panel { padding: 13px; }
+  .progress-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+  .progress-metric { padding: 10px 8px; }
+  .progress-metric strong { font-size: 1.45rem; }
+  .progress-metric span { font-size: .76rem; overflow-wrap: anywhere; }
+  .progress-panel select { font-size: 16px; }
+  .progress-skill { gap: 5px; }
+  .skill-right { font-size: .77rem; }
+  .skill-status { padding: 3px 6px; }
+}
