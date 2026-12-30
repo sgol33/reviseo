@@ -143,3 +143,8 @@ Les libellés de niveau, matière et chapitre sont libres ; leur casse et leurs 
 Chaque champ de texte est limité à 4 000 caractères, chaque question à choix à 2–8 propositions ; chaque question comporte 1–20 compétences distinctes. Les identifiants utilisent 1–80 caractères minuscules sans espaces (lettres ASCII, chiffres, tirets et underscores). Aucun champ supplémentaire n’est accepté. La taille du JSON transmis (sous la représentation de PostgreSQL) doit aussi rester sous 1 Mio.
 
 Seuls les exemples publics sont inclus dans le code source. Les quiz privés doivent rester hors du dépôt et être importés directement depuis l’application. Les anciens quiz de version de format 1 restent valides sans modification. Utiliser `schemaVersion: 2` pour mélanger librement les quatre types de questions. Les clients antérieurs à Réviséo 0.5 ne voient que les quiz actifs de format 1 ; ils doivent être actualisés pour accéder aux quiz de format 2. Un exemple complet est disponible dans `tests/fixtures/mixed-quiz.json`. Les illustrations sont prévues pour l’étape suivante.
+
+
+### Organiser des séries progressives dans le catalogue (v0.7.1)
+
+Pour que les niveaux d'une même série soient placés côte à côte, garder le même titre de base et le même chapitre, puis ajouter au besoin le suffixe « – Niveau n » (n de 1 à 4, identique au champ `difficulty`). Par exemple « Acte I » et « Acte I – Niveau 2 ». Chaque niveau est un nouveau quiz avec son propre identifiant et sa propre version de contenu. Les chapitres et les séries conservent leur ordre de première apparition dans le catalogue ; au sein d'une série, les difficultés sont croissantes. Ce classement visuel ne modifie pas les données en base et n'impose aucun prérequis.

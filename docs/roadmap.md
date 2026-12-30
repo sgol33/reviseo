@@ -9,7 +9,8 @@
    - 5b.1. LaTeX (v0.6) : rendu KaTeX local dans le catalogue, les questions, les réponses, les aperçus et les corrections ; validation des formules à l’import, 40 tests unitaires et 7 tests PWA réussis, essai sur viewport 390 × 844 et résultat local 4/4 validés le 30 décembre 2026. Aucune migration Supabase. Frontend v0.6 déployé (a1fdcf7) et import de deux quiz de mathématiques début seconde (pourcentages et vecteurs, 8 questions chacun) validé le 30 décembre 2026 ; parcours vecteurs complet, notation 8/8 et affichage LaTeX des corrections vérifiés sur le site publié.
    - 5b.2. Illustrations et schémas : à réaliser ensuite.
 6. Historique, statistiques par compétence et révisions ciblées.
-   - 6a. Suivi administrateur (v0.7) : sélection d'un compte élève, statistiques par chapitre et compétence, historique et détail des réponses sur les versions originales. 47 tests unitaires et 7 tests PWA réussis ; migration 5 et quatre suites SQL validées le 30 décembre 2026. Interface testée sur viewport 390 × 844 avec données fictives (statistiques, détail des erreurs, changement d’élève et état vide). Déploiement frontend à effectuer.
+   - 6a. Suivi administrateur (v0.7) : sélection d'un compte élève, statistiques par chapitre et compétence, historique et détail des réponses sur les versions originales. 47 tests unitaires et 7 tests PWA réussis ; migration 5 et quatre suites SQL validées le 30 décembre 2026. Interface testée sur viewport 390 × 844 avec données fictives (statistiques, détail des erreurs, changement d’élève et état vide). Frontend v0.7 déployé (05b378f) et suivi du compte élève vérifié sur le site publié.
+   - v0.7.1 : classement des quiz d’une même série par niveau de difficulté, au sein du chapitre ; 52 tests unitaires et 7 tests PWA validés, sans migration Supabase. Déploiement frontend à effectuer.
    - 6b. Révisions ciblées sur les erreurs : à réaliser ensuite.
 7. Rôles enseignants, groupes, attributions, résultats de groupe.
 

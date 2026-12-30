@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import MathText from '../components/MathText.vue'
 import type { QuizSummary } from '../engine/types.ts'
+import { orderSubjectQuizzes } from '../engine/catalog-order.ts'
 
 const props = defineProps<{ quizzes: QuizSummary[]; busy?: boolean }>()
 const emit = defineEmits<{ start: [quiz: QuizSummary] }>()
@@ -16,7 +17,7 @@ const groups = computed(() => {
   }
   return Array.from(levels, ([level, subjects]) => ({
     level,
-    subjects: Array.from(subjects, ([subject, quizzes]) => ({ subject, quizzes })),
+    subjects: Array.from(subjects, ([subject, quizzes]) => ({ subject, quizzes: orderSubjectQuizzes(quizzes) })),
   }))
 })
 </script>

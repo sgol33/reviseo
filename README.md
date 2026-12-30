@@ -1,6 +1,6 @@
 # Réviséo — Révisions scolaires
 
-Version 0.7 (étape 6a). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
+Version 0.7.1 (étape 6a). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
 
 ## Démarrer
 
