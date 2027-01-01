@@ -1,6 +1,6 @@
 # Réviséo — Révisions scolaires
 
-Version 0.8.0 (étape 6b.1). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
+Version 0.9.0 (flashcards). PWA Vue 3 / TypeScript pour GitHub Pages, avec mode connecté Supabase et mode de démonstration explicite sans configuration.
 
 ## Démarrer
 
@@ -32,6 +32,7 @@ Pour un aperçu local sans démarrer de serveur, exécuter `npm run preview:file
 - Formules LaTeX dans les contenus textuels du quiz, avec KaTeX et polices locales.
 - Import de quiz JSON par un administrateur : aperçu, validation serveur, publication et versionnement.
 - Suivi administrateur : sélection du compte élève, statistiques par chapitre et compétence, historique et détail des erreurs sur la version réellement passée.
+- Flashcards : paquets chronologiques, quatre niveaux, révision intégrale et retour des erreurs, phrases à trous variables, paliers et suivi des élèves. Voir [le guide flashcards](docs/flashcards.md).
 - Deux quiz publics de démonstration pour la seconde : SES et physique-chimie.
 
 En mode démo sans configuration, les résultats sont temporaires et les deux exemples sont publics. En mode connecté, chaque compte possède son espace, son catalogue de quiz publiés et ses résultats enregistrés. La correction est effectuée dans PostgreSQL. Voir [la mise en place Supabase](docs/supabase.md) et [la sécurité](docs/security.md).

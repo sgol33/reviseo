@@ -235,3 +235,52 @@ progress::-moz-progress-bar { background: var(--brand); border-radius: 10px; }
   .skill-right { font-size: .77rem; }
   .skill-status { padding: 3px 6px; }
 }
+
+/* Flashcards : mêmes couleurs et contrôles que les quiz, adaptés au téléphone. */
+.flash-launch { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; color:white; background:var(--brand); border:0; border-radius:15px; padding:17px 20px; margin-bottom:22px; }
+.flash-launch strong,.flash-launch small {display:block}
+.flash-launch strong {font-size:1.2rem}
+.flash-launch small {font-size:.86rem; opacity:.92; margin-top:3px}
+.flash-launch > span:last-child {font-size:1.5rem}
+.flash-screen {display:grid;gap:16px;max-width:900px;margin:auto}
+.flash-screen .page-intro {margin-bottom:4px}
+.flash-screen > .text-button,.flash-screen > .secondary-button {justify-self:start}
+.flash-group {display:grid;gap:12px}
+.flash-group-head,.flash-deck-row {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.flash-group-head h2 {font-size:1.05rem;color:var(--muted)}
+.flash-deck-grid,.flash-levels {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.flash-deck {display:grid;gap:8px;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}
+.flash-deck:hover {border-color:var(--brand)}
+.flash-deck strong {font-size:1.12rem;overflow-wrap:anywhere}
+.flash-mini-levels {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:.78rem;color:var(--muted)}
+.flash-mini-levels b {display:block;color:var(--brand);font-size:.95rem}
+.flash-badge {font-size:.8rem;color:var(--brand);background:#e8f1e9;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.flash-levels article .primary-button {margin-top:auto}
+.flash-hints {display:grid;gap:7px;margin:2px 0}
+.flash-hints label {display:flex;gap:8px;align-items:center;font-size:.92rem}
+.flash-hints input {width:18px;height:18px;accent-color:var(--brand)}
+.flash-session {max-width:700px;width:100%;margin:auto;display:grid;gap:12px}
+.flash-session .quiz-heading,.flash-session .quiz-progress {margin:0}
+.flash-repeat-notice {background:#fff5da;border:1px solid #e8d49f;padding:12px;border-radius:10px}
+.flash-question {display:grid;gap:14px;min-width:0}
+.flash-flip {min-height:190px;width:100%;border:1px solid var(--line);border-radius:16px;background:#eff5ee;color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:15px;padding:24px;overflow-wrap:anywhere}
+.flash-word,.flash-prompt {font-size:clamp(1.35rem,4vw,2rem);line-height:1.4;overflow-wrap:anywhere}
+.flash-word {font-weight:730}
+.flash-answer-actions {display:flex;gap:10px;justify-content:stretch}
+.flash-answer-actions button {flex:1}
+.flash-choice {min-height:52px;padding:12px 15px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;text-align:left;overflow-wrap:anywhere}
+.flash-choice:not(:disabled):hover {border-color:var(--brand)}
+.flash-choice:disabled {opacity:1}
+.flash-input-form {display:grid;gap:10px}
+.flash-input-form input {width:100%;padding:12px;min-height:52px;border:1px solid #c5d4cb;border-radius:10px;font-size:16px;background:white;color:var(--ink)}
+.flash-hint {background:#f0f3ef;border-radius:10px;padding:10px;font-size:.95rem}
+.flash-feedback {display:grid;gap:8px;padding:14px;border:1px solid;border-radius:12px;overflow-wrap:anywhere}
+.flash-correct {background:#e8f4e9;color:#23593a;border-color:#a6c5a5}
+.flash-wrong {background:#fff1eb;color:#913b2e;border-color:#e4b7aa}
+.flash-screen .result-summary {max-width:700px;width:100%;margin:0 auto}
+@media(max-width:520px){.flash-group-head{align-items:flex-start}.flash-group-head .text-button{white-space:nowrap}.flash-launch{padding:15px}.flash-question{padding:16px}.flash-mini-levels{font-size:.75rem}}
+.flash-audio-settings[open]{display:grid;gap:10px}
+.flash-audio-settings select{display:block;width:100%;margin:5px 0 12px;padding:10px 12px;min-height:44px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+.flash-audio-settings .flash-audio-toggle{display:flex;gap:8px;align-items:center;margin:8px 0}
+.flash-audio-toggle input{width:18px;height:18px;accent-color:var(--brand)}
+.flash-audio-settings p{margin:8px 0}

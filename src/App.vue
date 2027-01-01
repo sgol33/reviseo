@@ -5,6 +5,9 @@ import QuizView from './views/QuizView.vue'
 import ResultsView from './views/ResultsView.vue'
 import LoginView from './views/LoginView.vue'
 import HistoryView from './views/HistoryView.vue'
+import FlashcardsView from './views/FlashcardsView.vue'
+import { cloudFlashRepository } from './services/flashcards.ts'
+import { demoFlashRepository } from './services/flash-demo.ts'
 import AdminImportView from './views/AdminImportView.vue'
 import AdminProgressView from './views/AdminProgressView.vue'
 import { listStudents, getStudentProgress, getStudentAttempt } from './services/progress.ts'
@@ -16,7 +19,7 @@ import { supabase, getProfile } from './services/supabase.ts'
 import type { QuizRepository } from './services/repository.ts'
 import type { Answers, AttemptSummary, Profile, PublicQuiz, QuizResult, QuizSummary, Quiz } from './engine/types.ts'
 
-type Screen = 'catalog' | 'quiz' | 'results' | 'history' | 'admin' | 'progress'
+type Screen = 'catalog' | 'quiz' | 'results' | 'history' | 'admin' | 'progress' | 'flashcards'
 type Phase = 'demo' | 'checking' | 'signed_out' | 'signed_in' | 'profile_error'
 const connected = Boolean(supabase)
 const phase = ref<Phase>(connected ? 'checking' : 'demo')
@@ -26,6 +29,8 @@ const selectedQuiz = ref<PublicQuiz | null>(null)
 const selectedSummary = ref<QuizSummary | null>(null)
 const result = ref<QuizResult | null>(null)
 const profile = ref<Profile | null>(null)
+const flashBusy = ref(false)
+const flashRepository = computed(() => supabase && profile.value ? cloudFlashRepository(supabase,profile.value.userId) : demoFlashRepository)
 const attempts = ref<AttemptSummary[]>([])
 const attempt = ref(0)
 let attemptId = ''
@@ -72,6 +77,7 @@ function clearAccountData() {
   profile.value = null
   attempts.value = []
   screen.value = 'catalog'
+  flashBusy.value = false
   attemptId = ''
   catalogLoading.value = starting.value = submitting.value = historyLoading.value = adminBusy.value = false
   catalogError.value = actionError.value = submitError.value = historyError.value = ''
@@ -147,7 +153,7 @@ async function login(email: string, password: string) {
 }
 
 async function logout() {
-  if (!supabase || submitting.value || adminBusy.value) return
+  if (!supabase || submitting.value || adminBusy.value || flashBusy.value) return
   if (screen.value === 'quiz' && !window.confirm('Se déconnecter ? La tentative en cours sera perdue.')) return
   actionError.value = ''
   try {
@@ -224,18 +230,18 @@ async function loadHistory() {
 }
 
 async function showHistory() {
-  if (screen.value === 'quiz' || submitting.value || starting.value || adminBusy.value) return
+  if (screen.value === 'quiz' || submitting.value || starting.value || adminBusy.value || flashBusy.value) return
   actionError.value = ''
   await navigate('history')
   void loadHistory()
 }
 async function showAdmin() {
-  if (profile.value?.role !== 'admin' || starting.value || submitting.value || adminBusy.value || screen.value === 'quiz') return
+  if (profile.value?.role !== 'admin' || starting.value || submitting.value || adminBusy.value || screen.value === 'quiz' || flashBusy.value) return
   actionError.value = ''
   await navigate('admin')
 }
 async function showProgress() {
-  if (profile.value?.role !== 'admin' || starting.value || submitting.value || adminBusy.value || screen.value === 'quiz') return
+  if (profile.value?.role !== 'admin' || starting.value || submitting.value || adminBusy.value || screen.value === 'quiz' || flashBusy.value) return
   actionError.value = ''
   await navigate('progress')
 }
@@ -275,14 +281,15 @@ async function importQuiz(quiz: Quiz) {
         <div v-if="profile" class="account-bar">
           <div class="account-name"><strong>{{ profile.displayName }}</strong><span class="muted">{{ roleLabel }}</span></div>
           <div class="account-actions">
-            <button type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy" @click="showHistory">Mes résultats</button>
-            <button v-if="profile.role === 'admin'" type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy" @click="showProgress">Suivi des élèves</button>
-            <button v-if="profile.role === 'admin'" type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy" @click="showAdmin">Importer un quiz</button>
-            <button type="button" class="text-button account-button" :disabled="submitting || adminBusy" @click="logout">Déconnexion</button>
+            <button type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy || flashBusy" @click="showHistory">Mes résultats</button>
+            <button v-if="profile.role === 'admin'" type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy || flashBusy" @click="showProgress">Suivi des élèves</button>
+            <button v-if="profile.role === 'admin'" type="button" class="secondary-button account-button" :disabled="screen === 'quiz' || starting || submitting || adminBusy || flashBusy" @click="showAdmin">Importer un quiz</button>
+            <button type="button" class="text-button account-button" :disabled="submitting || adminBusy || flashBusy" @click="logout">Déconnexion</button>
           </div>
         </div>
         <p v-if="actionError" class="inline-error submission-error" role="alert">{{ actionError }}</p>
         <template v-if="screen === 'catalog'">
+          <button class="flash-launch" @click="navigate('flashcards')"><span><strong>Flashcards</strong><small>Vocabulaire, traduction et phrases à trous</small></span><span aria-hidden="true">→</span></button>
           <p v-if="catalogLoading" role="status" class="empty-state">Chargement des quiz…</p>
           <div v-else-if="catalogError" class="error-state" role="alert">
             <p>{{ catalogError }}</p>
@@ -293,6 +300,7 @@ async function importQuiz(quiz: Quiz) {
             <CatalogView :quizzes="quizzes" :busy="starting" @start="start" />
           </template>
         </template>
+        <FlashcardsView v-else-if="screen === 'flashcards'" :key="profile?.userId ?? 'demo'" :repository="flashRepository" :admin="profile?.role === 'admin'" :demo="!connected" @busy="flashBusy = $event" @home="home" />
         <QuizView v-else-if="screen === 'quiz' && selectedQuiz" :key="attempt" :quiz="selectedQuiz"
           :submitting="submitting" :submit-error="submitError" @finish="finish" @quit="home" />
         <ResultsView v-else-if="screen === 'results' && selectedQuiz && result" :quiz="selectedQuiz" :result="result"
